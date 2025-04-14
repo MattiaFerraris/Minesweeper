@@ -319,9 +319,26 @@ public class GameBoardViewFxml implements ControlledFxView {
     public void update() {
         // get your data from the model, if needed
         // then update this view here
+        updateBoard();
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());
         System.out.println(this.getClass().getSimpleName() + " updated..." + dateFormat.format(date));
+    }
+
+    public void updateBoard(){
+        boolean[][] bombGrid = gameModel.getBoard();
+
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                String cellId = "#cell" + row + col;
+                Button cellButton = (Button) containerPane.lookup(cellId);
+                if (bombGrid[row][col]) {
+                    cellButton.setText("B");
+                } else {
+                    cellButton.setText("");
+                }
+            }
+        }
     }
 
 }
