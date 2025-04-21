@@ -97,7 +97,15 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void update() {
         // get your data from the model, if needed
         // then update this view here
+        updateMenuBar();
         System.out.println(this.getClass().getSimpleName() + " updated..." + System.currentTimeMillis());
     }
+
+    public void updateMenuBar(){
+        if(this.gameModel.isStarted()){
+            newMenuItem.disableProperty().setValue(false);
+        }
+    }
+
 
 }

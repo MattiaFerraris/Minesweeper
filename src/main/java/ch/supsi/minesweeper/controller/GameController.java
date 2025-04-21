@@ -50,7 +50,9 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     @Override
     public void move() {
-        this.gameModel.move();
+        if(!this.gameModel.isStarted()){
+            this.gameModel.newGame();
+        }
         views.forEach(DataView::update);
     }
 
