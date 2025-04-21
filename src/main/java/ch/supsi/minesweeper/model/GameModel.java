@@ -70,11 +70,15 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     @Override
     public void save() {
-
     }
 
     @Override
-    public void move() {
+    public void move(int row, int column) {
+        if(board[row][column]){
+            System.out.println("HAI PERSO");
+        }else{
+            //logica di gioco per capire quali caselle sono libere o no
+        }
         return;
     }
 

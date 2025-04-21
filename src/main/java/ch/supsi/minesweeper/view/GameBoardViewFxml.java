@@ -70,7 +70,9 @@ public class GameBoardViewFxml implements ControlledFxView {
                 Button cellButton = (Button) containerPane.lookup(cellId);
                 cells[row][col] = cellButton;
 
-                cellButton.setOnAction(event -> playerEventHandler.move());
+                int finalRow = row;
+                int finalColumn = col;
+                cellButton.setOnAction(event -> playerEventHandler.move(finalRow, finalColumn));
             }
         }
     }
