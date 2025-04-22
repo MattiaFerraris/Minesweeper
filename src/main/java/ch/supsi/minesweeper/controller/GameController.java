@@ -57,4 +57,13 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
         views.forEach(DataView::update);
     }
 
+    @Override
+    public void flag(int row, int column) {
+        if(this.gameModel.isStarted() && !this.gameModel.isGameOver()){
+            this.gameModel.flag(row, column);
+            views.forEach(DataView::update);
+        }
+    }
+
+
 }

@@ -2,6 +2,7 @@ package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
+import ch.supsi.minesweeper.model.CellState;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import javafx.fxml.FXML;
@@ -64,15 +65,23 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
+
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
+
                 String cellId = "#cell" + row + col;
                 Button cellButton = (Button) containerPane.lookup(cellId);
                 cells[row][col] = cellButton;
 
                 int finalRow = row;
-                int finalColumn = col;
-                cellButton.setOnAction(event -> playerEventHandler.move(finalRow, finalColumn));
+                int finalCol = col;
+
+                cellButton.setOnMouseClicked(event -> {
+                    switch (event.getButton()) {
+                        case PRIMARY -> playerEventHandler.move(finalRow, finalCol);
+                        case SECONDARY -> playerEventHandler.flag(finalRow, finalCol);
+                    }
+                });
             }
         }
     }
@@ -93,18 +102,19 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     public void updateBoard(){
-        boolean[][] bombGrid = gameModel.getBoard();
+        CellState[][] bombGrid = gameModel.getBoard();
 
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 Button cellButton = cells[row][col];
-                if (bombGrid[row][col]) {
+                if (bombGrid[row][col]==CellState.MINE) {
                     cellButton.setText("B");
-                } else {
-                    cellButton.setText("");
+                } else if (bombGrid[row][col]==CellState.FLAG){
+                    cellButton.setText("\uD83D\uDEA9");
+                }else {
+                    cellButton.setText(" ");
                 }
             }
         }
     }
-
 }

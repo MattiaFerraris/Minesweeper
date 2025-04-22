@@ -65,6 +65,15 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());
         this.userFeedbackBar.setText(" updated..." + dateFormat.format(date));
+        updateStatistics();
     }
+
+    public void updateStatistics(){
+        if(!gameModel.isGameOver())
+            this.userFeedbackBar.setText("Remaining Bombs: " + gameModel.getNBombs());
+        else
+            this.userFeedbackBar.setText("HAI PERSO  | Per iniziare una nuova partita: File -> New ");
+    }
+
 
 }
