@@ -93,6 +93,11 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
     @Override
+    public void quit() {
+        // il model non gestisce la chiusura dell'applicazione
+    }
+
+    @Override
     public void move(int row, int column) {
         if(board[row][column] == CellState.MINE){
             gameOver = true;

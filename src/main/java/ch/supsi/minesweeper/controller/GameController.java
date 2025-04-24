@@ -2,6 +2,7 @@ package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
+import javafx.application.Platform;
 
 import java.util.List;
 
@@ -43,6 +44,11 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
         // then update your views
         this.views.forEach(DataView::update);
+    }
+
+    @Override
+    public void quit() {
+        Platform.exit();
     }
 
     // add all the relevant methods to handle all those defined by the GameEventHandler interface
