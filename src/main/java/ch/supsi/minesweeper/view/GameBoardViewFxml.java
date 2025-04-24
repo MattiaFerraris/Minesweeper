@@ -9,6 +9,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
@@ -16,6 +19,7 @@ import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 
 public class GameBoardViewFxml implements ControlledFxView {
 
@@ -108,11 +112,19 @@ public class GameBoardViewFxml implements ControlledFxView {
             for (int col = 0; col < cols; col++) {
                 Button cellButton = cells[row][col];
                 if (bombGrid[row][col]==CellState.MINE) {
-                    cellButton.setText("B");
+                    Image flagImage = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/bomb.png")));
+                    ImageView imageView = new ImageView(flagImage);
+                    imageView.setFitWidth(24);
+                    imageView.setFitHeight(24);
+                    cellButton.setGraphic(imageView);
                 } else if (bombGrid[row][col]==CellState.FLAG){
-                    cellButton.setText("\uD83D\uDEA9");
+                    Image flagImage = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/flag.png")));
+                    ImageView imageView = new ImageView(flagImage);
+                    imageView.setFitWidth(24);
+                    imageView.setFitHeight(24);
+                    cellButton.setGraphic(imageView);
                 }else {
-                    cellButton.setText(" ");
+                    cellButton.setGraphic(null);
                 }
             }
         }
