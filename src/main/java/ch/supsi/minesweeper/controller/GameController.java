@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.application.Platform;
@@ -15,7 +16,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     private List<DataView> views;
 
     private GameController () {
-        this.gameModel = GameModel.getInstance();
+        this.gameModel = GameModel.getInstance(Difficulty.LOW);
     }
 
     public static GameController getInstance() {
@@ -50,9 +51,6 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
     public void quit() {
         Platform.exit();
     }
-
-    // add all the relevant methods to handle all those defined by the GameEventHandler interface
-    // ...
 
     @Override
     public void move(int row, int column) {

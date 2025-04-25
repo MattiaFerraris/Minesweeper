@@ -3,6 +3,7 @@ package ch.supsi.minesweeper;
 import ch.supsi.minesweeper.controller.GameController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
+import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.view.*;
@@ -26,7 +27,7 @@ public class MainFx extends Application {
 
     public MainFx() {
         // GAME MODEL
-        this.gameModel = GameModel.getInstance();
+        this.gameModel = GameModel.getInstance(Difficulty.LOW);
 
         // VIEWS
         this.menuBarView = MenuBarViewFxml.getInstance();

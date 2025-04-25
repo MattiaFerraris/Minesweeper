@@ -1,9 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.CellState;
-import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.model.*;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -105,28 +103,40 @@ public class GameBoardViewFxml implements ControlledFxView {
         System.out.println(this.getClass().getSimpleName() + " updated..." + dateFormat.format(date));
     }
 
-    public void updateBoard(){
-        CellState[][] bombGrid = gameModel.getBoard();
+    private ImageView createImageView(String path) {
+        Image image = new Image(Objects.requireNonNull(getClass().getResourceAsStream(path)));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(24);
+        imageView.setFitHeight(24);
+        return imageView;
+    }
 
+
+    public void updateBoard(){
+        Cell[][] bombGrid=gameModel.getBoard();//FIXME è veramente bello? non è meglio passare la roba bho??? :D
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 Button cellButton = cells[row][col];
-                if (bombGrid[row][col]==CellState.MINE) {
-                    Image flagImage = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/bomb.png")));
-                    ImageView imageView = new ImageView(flagImage);
-                    imageView.setFitWidth(24);
-                    imageView.setFitHeight(24);
-                    cellButton.setGraphic(imageView);
-                } else if (bombGrid[row][col]==CellState.FLAG){
-                    Image flagImage = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/flag.png")));
-                    ImageView imageView = new ImageView(flagImage);
-                    imageView.setFitWidth(24);
-                    imageView.setFitHeight(24);
-                    cellButton.setGraphic(imageView);
-                }else {
+
+//                if (bombGrid[row][col].getState() == CellState.MINE) {
+//                    cellButton.setGraphic(createImageView("/images/bomb.png"));
+//                }
+                if (bombGrid[row][col].getVisibility() == CellVisibility.REVEALED) {
+                    if (bombGrid[row][col].getState() == CellState.MINE) {
+                        cellButton.setGraphic(createImageView("/images/bomb.png"));
+                    } else if (bombGrid[row][col].getState() == CellState.EMPTY) {
+                        cellButton.setGraphic(createImageView("/images/blank.png"));
+                    }
+                } else if (bombGrid[row][col].getVisibility() == CellVisibility.FLAG) {
+                    cellButton.setGraphic(createImageView("/images/flag.png"));
+                } else {
                     cellButton.setGraphic(null);
                 }
+
+
             }
         }
     }
+
+
 }

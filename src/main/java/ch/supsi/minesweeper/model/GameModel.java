@@ -2,28 +2,26 @@ package ch.supsi.minesweeper.model;
 
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
-import javafx.scene.control.Cell;
 
 import java.util.Random;
 
 public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
 
     private static GameModel myself;
-    private CellState[][] board;
+    private Cell[][] board;
     private final int rowCount;
     private final int columnCount;
     private boolean Started;
     private boolean gameOver;
-    private int NBombs = 10;
+    private int NBombs;//can chang base of difficulty
+    private int nFlagsPossible;
 
-    private GameModel() {
+    private GameModel(int rowCount, int columnCount,int NBombs) {
         super();
-        rowCount = 9;
-        columnCount = 9;
-    }
-
-    public CellState[][] getBoard() {
-        return board;
+        this.rowCount = rowCount;
+        this.columnCount = columnCount;
+        this.NBombs = NBombs;
+        nFlagsPossible=NBombs;
     }
 
     public int getRowCount() {
@@ -46,23 +44,34 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return gameOver;
     }
 
-    public static GameModel getInstance() {
-        if (myself == null) {
-            myself = new GameModel();
+    public static GameModel getInstance(Difficulty difficulty) {
+        if (myself == null && difficulty!=null) {
+            myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs());
         }
         return myself;
+    }
+
+    public Cell[][] getBoard() {
+        return board;
+    }
+
+    private Cell[][] createBoard(int row, int col){
+        Cell[][] board = new Cell[row][col];
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                board[i][j] = new Cell();
+                board[i][j].setState(CellState.EMPTY);
+                board[i][j].setVisibility(CellVisibility.HIDDEN);
+            }
+        }
+        return board;
     }
 
     @Override
     public void newGame() {
         // Crea la griglia
-        board = new CellState[rowCount][columnCount];
+        board = createBoard(rowCount, columnCount);
 
-        for (int i = 0; i < rowCount; i++) {
-            for (int j = 0; j < columnCount; j++) {
-                board[i][j] = CellState.EMPTY;
-            }
-        }
 
         // Inizializza Random per la posizione delle mine
         Random random = new Random();
@@ -76,13 +85,11 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             int col = random.nextInt(columnCount);  // Genera una colonna casuale
 
             // Se non c'è già una bomba, piazzala
-            if (board[row][col] == CellState.EMPTY) {
-                board[row][col] = CellState.MINE;  // Piazzare una mina
+            if (board[row][col].getState() == CellState.EMPTY) {
+                board[row][col].setState(CellState.MINE);// Piazzare una mina
                 bombCount++;  // Incrementa il contatore delle bombe
             }
         }
-
-        NBombs = 10;
 
         Started = true;
         gameOver = false;
@@ -96,33 +103,35 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     public void quit() {
         // il model non gestisce la chiusura dell'applicazione
     }
-
+    //tasto sinistro
     @Override
     public void move(int row, int column) {
-        if(board[row][column] == CellState.MINE){
-            gameOver = true;
-        }else{
-            //logica di gioco per capire quali caselle sono libere o no
+        if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
+            //se c'è bamdiera o già visibile non faccio nulla
+            if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
+                return;
+            board[row][column].setVisibility(CellVisibility.REVEALED);
+
+            if(board[row][column].getState() == CellState.MINE){
+                gameOver = true;
+            }else{
+                //logica di gioco per capire quali caselle sono libere o no
+            }
         }
     }
 
     @Override
     public void flag(int row, int column) {
-        if (NBombs > 0) {
-            if (!(board[row][column] == CellState.FLAG)) {
-                board[row][column] = CellState.FLAG;
-                NBombs--;
-            }
-            else{
-                board[row][column] = CellState.EMPTY;
-                NBombs++;
+        if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
+            //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
+            if (board[row][column].getVisibility() != CellVisibility.FLAG && nFlagsPossible>0 && board[row][column].getVisibility() != CellVisibility.REVEALED) {
+                board[row][column].setVisibility(CellVisibility.FLAG);
+                nFlagsPossible--;
+            } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
+                board[row][column].setVisibility(CellVisibility.HIDDEN);
+                nFlagsPossible++;
             }
         }
     }
-
-
-
-    // add all the relevant missing behaviours
-    // ...
 
 }
