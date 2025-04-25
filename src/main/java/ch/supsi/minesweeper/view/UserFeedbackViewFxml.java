@@ -70,7 +70,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     public void updateStatistics(){
         if(!gameModel.isGameOver())
-            this.userFeedbackBar.setText("Remaining Bombs: " + gameModel.getNBombs());
+            this.userFeedbackBar.setText("Remaining Bombs: " + gameModel.getnFlagsPossible());
         else
             this.userFeedbackBar.setText("HAI PERSO  | Per iniziare una nuova partita: File -> New ");
     }

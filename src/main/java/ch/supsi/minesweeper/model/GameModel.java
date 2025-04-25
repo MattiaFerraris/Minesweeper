@@ -13,7 +13,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     private final int columnCount;
     private boolean Started;
     private boolean gameOver;
-    private int NBombs;//can chang base of difficulty
+    private int NBombs; //can change base of difficulty
     private int nFlagsPossible;
 
     private GameModel(int rowCount, int columnCount,int NBombs) {
@@ -42,6 +42,10 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
     public boolean isGameOver() {
         return gameOver;
+    }
+
+    public int getnFlagsPossible() {
+        return nFlagsPossible;
     }
 
     public static GameModel getInstance(Difficulty difficulty) {
@@ -103,6 +107,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     public void quit() {
         // il model non gestisce la chiusura dell'applicazione
     }
+
     //tasto sinistro
     @Override
     public void move(int row, int column) {

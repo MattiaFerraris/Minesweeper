@@ -113,7 +113,7 @@ public class GameBoardViewFxml implements ControlledFxView {
 
 
     public void updateBoard(){
-        Cell[][] bombGrid=gameModel.getBoard();//FIXME è veramente bello? non è meglio passare la roba bho??? :D
+        Cell[][] bombGrid=gameModel.getBoard();
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 Button cellButton = cells[row][col];
