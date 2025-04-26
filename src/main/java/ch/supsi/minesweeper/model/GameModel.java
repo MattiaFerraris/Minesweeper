@@ -71,6 +71,32 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return board;
     }
 
+    private boolean isOnBoard(int row, int col){
+        try {
+            // Operazione che non fa nulla
+            board[row][col] = board[row][col];
+        } catch (Exception e) {
+            System.err.println("La cella a cui stai accedendo non esiste!");
+            return false;
+        }
+
+        return true;
+    }
+
+    private void incrementBombsNearby(int row, int col) {
+        for (int i = row - 1; i <= row + 1; i++) {
+            for (int j = col - 1; j <= col + 1; j++) {
+                // Se la cella non esiste oppure è una bomba skippo
+                if(!isOnBoard(i, j) || board[i][j].getState() == CellState.MINE)
+                    continue;
+
+                Cell currentCell = board[i][j];
+                currentCell.setBombsNearby(currentCell.getBombsNearby() + 1);
+            }
+        }
+    }
+
+
     @Override
     public void newGame() {
         // Crea la griglia
@@ -92,6 +118,9 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             if (board[row][col].getState() == CellState.EMPTY) {
                 board[row][col].setState(CellState.MINE);// Piazzare una mina
                 bombCount++;  // Incrementa il contatore delle bombe
+
+                // Incrementa di 1 il bombsNearby di ogni cella vicina
+                incrementBombsNearby(row, col);
             }
         }
 
@@ -120,7 +149,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             if(board[row][column].getState() == CellState.MINE){
                 gameOver = true;
             }else{
-                //logica di gioco per capire quali caselle sono libere o no
+                //TODO implementare la logica di scoperta automatica dopo il click
             }
         }
     }

@@ -1,13 +1,12 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.model.*;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
+import ch.supsi.minesweeper.model.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.ContentDisplay;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
@@ -118,23 +117,60 @@ public class GameBoardViewFxml implements ControlledFxView {
             for (int col = 0; col < cols; col++) {
                 Button cellButton = cells[row][col];
 
-//                if (bombGrid[row][col].getState() == CellState.MINE) {
-//                    cellButton.setGraphic(createImageView("/images/bomb.png"));
-//                }
                 if (bombGrid[row][col].getVisibility() == CellVisibility.REVEALED) {
                     if (bombGrid[row][col].getState() == CellState.MINE) {
                         cellButton.setGraphic(createImageView("/images/bomb.png"));
                     } else if (bombGrid[row][col].getState() == CellState.EMPTY) {
-                        cellButton.setGraphic(createImageView("/images/blank.png"));
+                        selectNumberOfNearbyBombs(row, col, cellButton);
                     }
                 } else if (bombGrid[row][col].getVisibility() == CellVisibility.FLAG) {
-                    cellButton.setGraphic(createImageView("/images/flag.png"));
+                    cellButton.setGraphic(createImageView("/images/Minesweeper_flag.png"));
                 } else {
-                    cellButton.setGraphic(null);
+                    cellButton.setGraphic(createImageView("/images/Minesweeper_unopened_square.png"));
                 }
 
 
             }
+        }
+    }
+
+    private void selectNumberOfNearbyBombs(int row, int col, Button cellButton) {
+        switch(gameModel.getBoard()[row][col].getBombsNearby()){
+            case 0:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_0.png"));
+                break;
+
+            case 1:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_1.png"));
+                break;
+
+            case 2:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_2.png"));
+                break;
+
+            case 3:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_3.png"));
+                break;
+
+            case 4:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_4.png"));
+                break;
+
+            case 5:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_5.png"));
+                break;
+
+            case 6:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_6.png"));
+                break;
+
+            case 7:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_7.png"));
+                break;
+
+            case 8:
+                cellButton.setGraphic(createImageView("/images/Minesweeper_8.png"));
+                break;
         }
     }
 
