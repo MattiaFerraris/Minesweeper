@@ -3,6 +3,8 @@ package ch.supsi.minesweeper.model;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
@@ -83,15 +85,60 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         return true;
     }
 
-    private void incrementBombsNearby(int row, int col) {
-        for (int i = row - 1; i <= row + 1; i++) {
-            for (int j = col - 1; j <= col + 1; j++) {
-                // Se la cella non esiste oppure è una bomba skippo
-                if(!isOnBoard(i, j) || board[i][j].getState() == CellState.MINE)
-                    continue;
+    private List<Cell> getNeighbours(int row, int col) {
+       List<Cell> neighbours = new ArrayList<Cell>();
 
-                Cell currentCell = board[i][j];
-                currentCell.setBombsNearby(currentCell.getBombsNearby() + 1);
+       // Celle vicine sopra
+       if(isOnBoard(row - 1, col - 1))
+           neighbours.add(board[row - 1][col - 1]);
+
+       if(isOnBoard(row - 1, col))
+           neighbours.add(board[row - 1][col]);
+
+       if (isOnBoard(row - 1, col + 1))
+           neighbours.add(board[row - 1][col + 1]);
+
+        // Celle vicine sotto
+        if(isOnBoard(row + 1, col - 1))
+            neighbours.add(board[row + 1][col - 1]);
+
+        if(isOnBoard(row + 1, col))
+            neighbours.add(board[row + 1][col]);
+
+        if (isOnBoard(row + 1, col + 1))
+            neighbours.add(board[row + 1][col + 1]);
+
+        //Celle a sx e a dx
+        if(isOnBoard(row, col - 1))
+            neighbours.add(board[row][col - 1]);
+
+        if(isOnBoard(row, col + 1))
+            neighbours.add(board[row][col + 1]);
+
+        return neighbours;
+    }
+
+    private void incrementBombsNearby(int row, int col) {
+        List<Cell> neighbours = getNeighbours(row, col);
+        for (Cell neighbour : neighbours) {
+            neighbour.setBombsNearby(neighbour.getBombsNearby() + 1);
+        }
+    }
+
+    private void autoReveal(int row, int col){
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[0].length; j++) {
+                // Se la cella è scoperta, vuota(non bomba) e non è un numero
+                if(board[i][j].getVisibility() == CellVisibility.REVEALED && board[i][j].getState() == CellState.EMPTY && board[i][j].getBombsNearby() == 0){
+                    List<Cell> neighbours = getNeighbours(i, j);
+                    for (Cell neighbour : neighbours) {
+                        if(neighbour.getVisibility() == CellVisibility.HIDDEN){
+                            neighbour.setVisibility(CellVisibility.REVEALED);
+                            // Chiamata ricorsiva
+                            autoReveal(i, j);
+                        }
+                    }
+                }
             }
         }
     }
@@ -108,6 +155,8 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
+        nFlagsPossible = NBombs;
+
 
         // Piazza esattamente 10 bombe in posizioni casuali
         while (bombCount < NBombs) {
@@ -149,7 +198,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             if(board[row][column].getState() == CellState.MINE){
                 gameOver = true;
             }else{
-                //TODO implementare la logica di scoperta automatica dopo il click
+                autoReveal(row, column);
             }
         }
     }
