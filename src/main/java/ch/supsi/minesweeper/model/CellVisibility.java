@@ -1,6 +1,8 @@
 package ch.supsi.minesweeper.model;
 
-public enum CellVisibility {
+import java.io.Serializable;
+
+public enum CellVisibility implements Serializable {
     HIDDEN,
     FLAG,
     REVEALED

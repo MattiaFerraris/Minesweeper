@@ -2,12 +2,13 @@ package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.model.GamePersistence;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.application.Platform;
 
 import java.util.List;
 
-public class GameController implements GameEventHandler, PlayerEventHandler {
+public class GameController implements GameEventHandler, PlayerEventHandler, UIEventHandler {
 
     private static GameController myself;
 
@@ -23,7 +24,6 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
         if (myself == null) {
             myself = new GameController();
         }
-
         return myself;
     }
 
@@ -41,11 +41,23 @@ public class GameController implements GameEventHandler, PlayerEventHandler {
 
     @Override
     public void save() {
-        // do whatever you must do to start a new game
-
+        // save the game
+        GamePersistence.save(gameModel);
         // then update your views
         this.views.forEach(DataView::update);
     }
+
+    @Override
+    public void load() {
+        GameModel loaded = GamePersistence.load();
+        if (loaded != null) {
+            GameModel.setInstance(loaded);
+            gameModel = loaded;
+            // eventualmente aggiorna la view
+            this.views.forEach(DataView::update);
+        }
+    }
+
 
     @Override
     public void quit() {

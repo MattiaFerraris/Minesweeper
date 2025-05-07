@@ -25,6 +25,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     private PlayerEventHandler playerEventHandler;
 
     private GameModel gameModel;
+
     private int rows;
     private int cols;
 
@@ -66,7 +67,6 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     private void createBehaviour() {
-
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
 
@@ -95,6 +95,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     @Override
     public void update() {
         // get your data from the model, if needed
+        gameModel = GameModel.getInstance();
         // then update this view here
         updateBoard();
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
@@ -109,7 +110,6 @@ public class GameBoardViewFxml implements ControlledFxView {
         imageView.setFitHeight(24);
         return imageView;
     }
-
 
     public void updateBoard(){
         Cell[][] bombGrid=gameModel.getBoard();

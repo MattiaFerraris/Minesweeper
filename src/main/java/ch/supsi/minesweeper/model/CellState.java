@@ -1,6 +1,8 @@
 package ch.supsi.minesweeper.model;
 
-public enum CellState {
+import java.io.Serializable;
+
+public enum CellState implements Serializable {
     EMPTY,
     MINE
 }

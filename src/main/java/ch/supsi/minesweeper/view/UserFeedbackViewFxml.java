@@ -61,6 +61,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @Override
     public void update() {
         // get your data from the model, if needed
+        gameModel = GameModel.getInstance();
         // then update this view here
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());

@@ -3,12 +3,14 @@ package ch.supsi.minesweeper.model;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler {
+public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler, Serializable {
 
+    private static final long serialVersionUID = 1L;
     private static GameModel myself;
     private Cell[][] board;
     private final int rowCount;
@@ -51,10 +53,15 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
     public static GameModel getInstance(Difficulty difficulty) {
-        if (myself == null && difficulty!=null) {
-            myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs());
-        }
+        return myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs());
+    }
+
+    public static GameModel getInstance() {
         return myself;
+    }
+
+    public static void setInstance(GameModel model) {
+        myself = model;
     }
 
     public Cell[][] getBoard() {
@@ -149,14 +156,12 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
 
-
         // Inizializza Random per la posizione delle mine
         Random random = new Random();
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
         nFlagsPossible = NBombs;
-
 
         // Piazza esattamente 10 bombe in posizioni casuali
         while (bombCount < NBombs) {
@@ -177,20 +182,11 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         gameOver = false;
     }
 
-    @Override
-    public void save() {
-    }
-
-    @Override
-    public void quit() {
-        // il model non gestisce la chiusura dell'applicazione
-    }
-
     //tasto sinistro
     @Override
     public void move(int row, int column) {
         if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
-            //se c'è bamdiera o già visibile non faccio nulla
+            //se c'è bandiera o già visibile non faccio nulla
             if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
                 return;
             board[row][column].setVisibility(CellVisibility.REVEALED);
