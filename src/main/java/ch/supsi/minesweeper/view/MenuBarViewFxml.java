@@ -113,7 +113,10 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void updateMenuBar(){
         if(this.gameModel.isStarted()){
             newMenuItem.disableProperty().setValue(false);
-            saveMenuItem.disableProperty().setValue(false);
+            if(!this.gameModel.isGameOver())
+                saveMenuItem.disableProperty().setValue(false);
+            else
+                saveMenuItem.disableProperty().setValue(true);
         }
     }
 

@@ -66,9 +66,6 @@ public class GameController implements GameEventHandler, PlayerEventHandler, UIE
 
     @Override
     public void move(int row, int column) {
-        if(!this.gameModel.isStarted()){
-            this.newGame();
-        }
         this.gameModel.move(row, column);
         views.forEach(DataView::update);
     }

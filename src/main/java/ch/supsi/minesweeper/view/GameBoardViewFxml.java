@@ -77,6 +77,8 @@ public class GameBoardViewFxml implements ControlledFxView {
                 int finalRow = row;
                 int finalCol = col;
 
+                cellButton.setDisable(true);
+
                 cellButton.setOnMouseClicked(event -> {
                     switch (event.getButton()) {
                         case PRIMARY -> playerEventHandler.move(finalRow, finalCol);
@@ -96,8 +98,10 @@ public class GameBoardViewFxml implements ControlledFxView {
     public void update() {
         // get your data from the model, if needed
         gameModel = GameModel.getInstance();
+
         // then update this view here
         updateBoard();
+
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());
         System.out.println(this.getClass().getSimpleName() + " updated..." + dateFormat.format(date));
@@ -128,8 +132,7 @@ public class GameBoardViewFxml implements ControlledFxView {
                 } else {
                     cellButton.setGraphic(createImageView("/images/Minesweeper_unopened_square.png"));
                 }
-
-
+                cellButton.setDisable(gameModel.isGameOver());
             }
         }
     }

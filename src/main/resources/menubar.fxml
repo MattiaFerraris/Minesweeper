@@ -3,19 +3,19 @@
 <?import javafx.scene.control.*?>
 <MenuBar fx:id="menuBar" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
     <Menu fx:id="fileMenu" mnemonicParsing="false" text="File">
-        <MenuItem fx:id="newMenuItem" mnemonicParsing="false" disable="true" text="New"/>  <!--In questo momento lo posso utilizzare solo quando una partita è già iniziata-->
-        <MenuItem fx:id="openMenuItem" mnemonicParsing="false" disable="false" text="Open..."/>
+        <MenuItem fx:id="newMenuItem" mnemonicParsing="false" text="New"/>  <!--In questo momento lo posso utilizzare solo quando una partita è già iniziata-->
+        <MenuItem fx:id="openMenuItem" mnemonicParsing="false" text="Open..."/>
         <SeparatorMenuItem fx:id="sep1" mnemonicParsing="false"/>
         <MenuItem fx:id="saveMenuItem" mnemonicParsing="false" disable="true" text="Save"/>
         <MenuItem fx:id="saveAsMenuItem" mnemonicParsing="false" disable="true" text="Save as..."/>
         <SeparatorMenuItem fx:id="sep2" mnemonicParsing="false"/>
-        <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" disable="false" text="Quit"/>
+        <MenuItem fx:id="quitMenuItem" mnemonicParsing="false" text="Quit"/>
     </Menu>
     <Menu fx:id="editMenu" mnemonicParsing="false" text="Edit">
-        <MenuItem fx:id="preferencesMenuItem" mnemonicParsing="false" disable="false" text="Preferences..."/>
+        <MenuItem fx:id="preferencesMenuItem" mnemonicParsing="false" text="Preferences..."/>
     </Menu>
     <Menu fx:id="helpMenu" mnemonicParsing="false" text="Help">
-        <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" disable="false" text="About"/>
-        <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" disable="false" text="Help"/>
+        <MenuItem fx:id="aboutMenuItem" mnemonicParsing="false" text="About"/>
+        <MenuItem fx:id="helpMenuItem" mnemonicParsing="false" text="Help"/>
     </Menu>
 </MenuBar>

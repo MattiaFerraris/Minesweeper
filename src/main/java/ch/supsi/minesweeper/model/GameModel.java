@@ -6,6 +6,7 @@ import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler, Serializable {
@@ -53,7 +54,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
     public static GameModel getInstance(Difficulty difficulty) {
-        return myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs());
+        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs()));
     }
 
     public static GameModel getInstance() {
