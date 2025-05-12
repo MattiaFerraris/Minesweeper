@@ -24,6 +24,7 @@ public class MainFx extends Application {
     private final UncontrolledFxView userFeedbackView;
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
+    private final PersistanceEventHandler persistanceEventHandler;
 
     public MainFx() {
         // GAME MODEL
@@ -37,12 +38,14 @@ public class MainFx extends Application {
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
         this.playerEventHandler = GameController.getInstance();
+        this.persistanceEventHandler = PersistenceController.getInstance();
 
         // SCAFFOLDING of M-V-C
-        this.menuBarView.initialize(this.gameEventHandler, this.gameModel);
-        this.gameBoardView.initialize(this.playerEventHandler, this.gameModel);
+        this.menuBarView.initialize(this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
+        this.gameBoardView.initialize(this.playerEventHandler, this.persistanceEventHandler, this.gameModel);
         this.userFeedbackView.initialize(this.gameModel);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
+        PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
     }
 
     @Override

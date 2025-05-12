@@ -1,7 +1,6 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.controller.ExitEventHandler;
 import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
@@ -21,7 +20,6 @@ public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
 
     private GameEventHandler gameEventHandler;
-    private ExitEventHandler exitEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
 
     private GameModel gameModel;
@@ -76,11 +74,10 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
+    public void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
         this.createBehaviour();
         this.gameEventHandler = (GameEventHandler) eventHandler;
-        this.exitEventHandler = (ExitEventHandler) eventHandler;
-        this.persistanceEventHandler = (PersistanceEventHandler) eventHandler;
+        this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
     }
 
@@ -94,9 +91,8 @@ public class MenuBarViewFxml implements ControlledFxView {
         //save as
         this.saveAsMenuItem.setOnAction(event -> this.persistanceEventHandler.saveAs());
 
-
         // quit
-        this.quitMenuItem.setOnAction(event -> this.exitEventHandler.quit());
+        this.quitMenuItem.setOnAction(event -> this.gameEventHandler.quit());
 
         //open
         this.openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());

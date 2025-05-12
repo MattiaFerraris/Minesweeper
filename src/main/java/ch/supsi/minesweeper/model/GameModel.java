@@ -2,14 +2,16 @@ package ch.supsi.minesweeper.model;
 
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
-import java.io.Serializable;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-public class GameModel extends AbstractModel implements GameEventHandler, PlayerEventHandler, Serializable {
+public class GameModel extends AbstractModel implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private static GameModel myself;
@@ -151,8 +153,6 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         }
     }
 
-
-    @Override
     public void newGame() {
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
@@ -184,7 +184,6 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
     }
 
     //tasto sinistro
-    @Override
     public void move(int row, int column) {
         if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
             //se c'è bandiera o già visibile non faccio nulla
@@ -200,7 +199,7 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
         }
     }
 
-    @Override
+    //tasto destro
     public void flag(int row, int column) {
         if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
             //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
@@ -210,6 +209,59 @@ public class GameModel extends AbstractModel implements GameEventHandler, Player
             } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
                 board[row][column].setVisibility(CellVisibility.HIDDEN);
                 nFlagsPossible++;
+            }
+        }
+    }
+
+    public void save() {
+        File dir = new File("saves");
+        if (!dir.exists()) dir.mkdirs();
+
+        File file = new File(dir, "autosave.dat");
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
+            oos.writeObject(this);
+            System.out.println("Gioco salvato con successo in: " + file.getAbsolutePath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public GameModel load(Stage stage) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Apri partita salvata");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di salvataggio", "*.dat"));
+
+        fileChooser.setInitialDirectory(new File("saves"));
+
+        File file = fileChooser.showOpenDialog(stage);
+        if (file == null || !file.exists()) {
+            System.out.println("Nessun salvataggio selezionato.");
+            return null;
+        }
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            return (GameModel) ois.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public void saveAs(GameModel model, Stage stage) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Salva partita con nome...");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di salvataggio", "*.dat"));
+
+        // cartella predefinita
+        fileChooser.setInitialDirectory(new File("saves"));
+
+        File file = fileChooser.showSaveDialog(stage);
+        if (file != null) {
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
+                oos.writeObject(model);
+                System.out.println("Gioco salvato come: " + file.getName());
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
     }

@@ -1,7 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.controller.ExitEventHandler;
+import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.model.*;
 import javafx.fxml.FXML;
@@ -57,15 +57,6 @@ public class GameBoardViewFxml implements ControlledFxView {
         return myself;
     }
 
-    @Override
-    public void initialize(EventHandler eventHandler, AbstractModel model) {
-        this.playerEventHandler = (PlayerEventHandler) eventHandler;
-        this.gameModel = (GameModel) model;
-        this.rows = gameModel.getRowCount();
-        this.cols = gameModel.getColCount();
-        this.cells = new Button[rows][cols];
-        this.createBehaviour();
-    }
 
     private void createBehaviour() {
         for (int row = 0; row < rows; row++) {
@@ -88,6 +79,16 @@ public class GameBoardViewFxml implements ControlledFxView {
                 });
             }
         }
+    }
+
+    @Override
+    public void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
+        this.playerEventHandler = (PlayerEventHandler) eventHandler;
+        this.gameModel = (GameModel) model;
+        this.rows = gameModel.getRowCount();
+        this.cols = gameModel.getColCount();
+        this.cells = new Button[rows][cols];
+        this.createBehaviour();
     }
 
     @Override
