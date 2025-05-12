@@ -49,6 +49,8 @@ public class PersistenceController implements PersistanceEventHandler {
         GameModel loaded = this.gameModel.load(MainFx.getMainStage());
         if (loaded != null) {
             GameModel.setInstance(loaded);
+            //aggiorno istanza model di gameController
+            GameController.getInstance().setGameModel(loaded);
             gameModel = loaded;
             // eventualmente aggiorna la view
             this.views.forEach(DataView::update);

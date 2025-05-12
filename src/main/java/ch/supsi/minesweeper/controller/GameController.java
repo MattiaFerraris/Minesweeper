@@ -30,6 +30,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler, Per
         return myself;
     }
 
+    public void setGameModel(GameModel gameModel) {
+        this.gameModel = gameModel;
+    }
+
     public void initialize(List<DataView> views) {
         this.views = views;
     }
