@@ -14,6 +14,8 @@ import javafx.scene.control.MenuItem;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class MenuBarViewFxml implements ControlledFxView {
 
@@ -21,8 +23,8 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private GameEventHandler gameEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
-
     private GameModel gameModel;
+    private ResourceBundle bundle;
 
     @FXML
     private MenuBar menuBar;
@@ -53,14 +55,15 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private MenuBarViewFxml() {}
 
-    public static MenuBarViewFxml getInstance() {
+    public static MenuBarViewFxml getInstance(Locale language) {
         if (myself == null) {
             myself = new MenuBarViewFxml();
 
             try {
                 URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
                 if (fxmlUrl != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
+                    myself.bundle = ResourceBundle.getBundle("i18n.labels", language);
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl, myself.bundle);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
                 }
@@ -79,27 +82,32 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
+
+        // Imposta i testi localizzati
+        setLocalizedText();
+    }
+
+    private void setLocalizedText() {
+        fileMenu.setText(bundle.getString("menu.file"));
+        editMenu.setText(bundle.getString("menu.edit"));
+        helpMenu.setText(bundle.getString("menu.help"));
+
+        newMenuItem.setText(bundle.getString("menuitem.new"));
+        openMenuItem.setText(bundle.getString("menuitem.open"));
+        saveMenuItem.setText(bundle.getString("menuitem.save"));
+        saveAsMenuItem.setText(bundle.getString("menuitem.saveas"));
+        quitMenuItem.setText(bundle.getString("menuitem.quit"));
+        preferencesMenuItem.setText(bundle.getString("menuitem.preferences"));
+        aboutMenuItem.setText(bundle.getString("menuitem.about"));
+        helpMenuItem.setText(bundle.getString("menuitem.help"));
     }
 
     private void createBehaviour() {
-        // new
-        this.newMenuItem.setOnAction(event -> this.gameEventHandler.newGame());
-
-        // save
-        this.saveMenuItem.setOnAction(event -> this.persistanceEventHandler.save());
-
-        //save as
-        this.saveAsMenuItem.setOnAction(event -> this.persistanceEventHandler.saveAs());
-
-        // quit
-        this.quitMenuItem.setOnAction(event -> this.gameEventHandler.quit());
-
-        //open
-        this.openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());
-
-
-        // add event handlers for all necessary menu items
-        // ...
+        newMenuItem.setOnAction(event -> this.gameEventHandler.newGame());
+        saveMenuItem.setOnAction(event -> this.persistanceEventHandler.save());
+        saveAsMenuItem.setOnAction(event -> this.persistanceEventHandler.saveAs());
+        quitMenuItem.setOnAction(event -> this.gameEventHandler.quit());
+        openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());
     }
 
     @Override
@@ -109,26 +117,22 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     @Override
     public void update() {
-        // get your data from the model, if needed
         gameModel = GameModel.getInstance();
-        // then update this view here
         updateMenuBar();
         System.out.println(this.getClass().getSimpleName() + " updated..." + System.currentTimeMillis());
     }
 
-    public void updateMenuBar(){
-        if(this.gameModel.isStarted()){
+    public void updateMenuBar() {
+        if (this.gameModel.isStarted()) {
             newMenuItem.disableProperty().setValue(false);
-            if(!this.gameModel.isGameOver()) {
+            if (!this.gameModel.isGameOver()) {
                 saveMenuItem.disableProperty().setValue(false);
                 saveAsMenuItem.disableProperty().setValue(false);
-            }
-            else {
+            } else {
                 saveMenuItem.disableProperty().setValue(true);
                 saveAsMenuItem.disableProperty().setValue(true);
             }
         }
     }
-
 
 }

@@ -17,15 +17,16 @@ import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.ResourceBundle;
 
 public class GameBoardViewFxml implements ControlledFxView {
 
     private static GameBoardViewFxml myself;
-
     private PlayerEventHandler playerEventHandler;
-
     private GameModel gameModel;
+    private ResourceBundle bundle;
 
     private int rows;
     private int cols;
@@ -37,13 +38,14 @@ public class GameBoardViewFxml implements ControlledFxView {
 
     private GameBoardViewFxml() {}
 
-    public static GameBoardViewFxml getInstance() {
+    public static GameBoardViewFxml getInstance(Locale language) {
         if (myself == null) {
             myself = new GameBoardViewFxml();
 
             try {
                 URL fxmlUrl = GameBoardViewFxml.class.getResource("/gameboard.fxml");
                 if (fxmlUrl != null) {
+                    myself.bundle=ResourceBundle.getBundle("i18n.labels", language);
                     FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();

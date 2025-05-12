@@ -11,6 +11,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 public class MainFx extends Application {
 
@@ -30,10 +32,14 @@ public class MainFx extends Application {
         // GAME MODEL
         this.gameModel = GameModel.getInstance(Difficulty.LOW);
 
+        //SUPPORT LANGUAGE
+        //TODO leggerle dalle preferences
+        Locale locale = new Locale("it", "US"); // Default: inglese USA, modifica come necessario
+
         // VIEWS
-        this.menuBarView = MenuBarViewFxml.getInstance();
-        this.gameBoardView = GameBoardViewFxml.getInstance();
-        this.userFeedbackView = UserFeedbackViewFxml.getInstance();
+        this.menuBarView = MenuBarViewFxml.getInstance(locale);
+        this.gameBoardView = GameBoardViewFxml.getInstance(locale);
+        this.userFeedbackView = UserFeedbackViewFxml.getInstance(locale);
 
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
