@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
+import ch.supsi.minesweeper.controller.ExitEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.model.*;
 import javafx.fxml.FXML;

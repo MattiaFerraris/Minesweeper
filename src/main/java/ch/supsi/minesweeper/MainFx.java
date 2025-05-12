@@ -1,11 +1,9 @@
 package ch.supsi.minesweeper;
 
-import ch.supsi.minesweeper.controller.GameController;
+import ch.supsi.minesweeper.controller.*;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.view.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -17,6 +15,8 @@ import java.util.List;
 public class MainFx extends Application {
 
     public static final String APP_TITLE = "mine sweeper";
+
+    private static Stage mainStage;
 
     private final AbstractModel gameModel;
     private final ControlledFxView menuBarView;
@@ -77,6 +77,12 @@ public class MainFx extends Application {
         primaryStage.setScene(scene);
         primaryStage.toFront();
         primaryStage.show();
+
+        MainFx.mainStage = primaryStage;
+    }
+
+    public static Stage getMainStage() {
+        return mainStage;
     }
 
     public static void main(String[] args) {

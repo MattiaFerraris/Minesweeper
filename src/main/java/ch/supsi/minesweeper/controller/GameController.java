@@ -1,14 +1,17 @@
 package ch.supsi.minesweeper.controller;
 
+import ch.supsi.minesweeper.MainFx;
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.model.GamePersistence;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.application.Platform;
+import javafx.stage.Stage;
 
 import java.util.List;
 
-public class GameController implements GameEventHandler, PlayerEventHandler, UIEventHandler {
+//TODO credo che sia meglio creare un'altro/altri controller per gestire Exit e Persistence
+
+public class GameController implements GameEventHandler, PlayerEventHandler, PersistanceEventHandler, ExitEventHandler{
 
     private static GameController myself;
 
@@ -48,20 +51,19 @@ public class GameController implements GameEventHandler, PlayerEventHandler, UIE
     }
 
     @Override
+    public void saveAs() {
+        GamePersistence.saveAs(GameModel.getInstance(), MainFx.getMainStage());
+    }
+
+    @Override
     public void load() {
-        GameModel loaded = GamePersistence.load();
+        GameModel loaded = GamePersistence.loadWithChooser(MainFx.getMainStage());
         if (loaded != null) {
             GameModel.setInstance(loaded);
             gameModel = loaded;
             // eventualmente aggiorna la view
             this.views.forEach(DataView::update);
         }
-    }
-
-
-    @Override
-    public void quit() {
-        Platform.exit();
     }
 
     @Override
@@ -78,5 +80,8 @@ public class GameController implements GameEventHandler, PlayerEventHandler, UIE
         }
     }
 
-
+    @Override
+    public void quit() {
+        Platform.exit();
+    }
 }

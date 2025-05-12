@@ -1,7 +1,8 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.controller.UIEventHandler;
+import ch.supsi.minesweeper.controller.ExitEventHandler;
+import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
@@ -20,7 +21,9 @@ public class MenuBarViewFxml implements ControlledFxView {
     private static MenuBarViewFxml myself;
 
     private GameEventHandler gameEventHandler;
-    private UIEventHandler uiEventHandler;
+    private ExitEventHandler exitEventHandler;
+    private PersistanceEventHandler persistanceEventHandler;
+
     private GameModel gameModel;
 
     @FXML
@@ -76,7 +79,8 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void initialize(EventHandler eventHandler, AbstractModel model) {
         this.createBehaviour();
         this.gameEventHandler = (GameEventHandler) eventHandler;
-        this.uiEventHandler = (UIEventHandler) eventHandler;
+        this.exitEventHandler = (ExitEventHandler) eventHandler;
+        this.persistanceEventHandler = (PersistanceEventHandler) eventHandler;
         this.gameModel = (GameModel) model;
     }
 
@@ -85,13 +89,19 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.newMenuItem.setOnAction(event -> this.gameEventHandler.newGame());
 
         // save
-        this.saveMenuItem.setOnAction(event -> this.uiEventHandler.save());
+        this.saveMenuItem.setOnAction(event -> this.persistanceEventHandler.save());
+
+        //save as
+        this.saveAsMenuItem.setOnAction(event -> this.persistanceEventHandler.saveAs());
+
 
         // quit
-        this.quitMenuItem.setOnAction(event -> this.uiEventHandler.quit());
+        this.quitMenuItem.setOnAction(event -> this.exitEventHandler.quit());
 
         //open
-        this.openMenuItem.setOnAction(event -> this.uiEventHandler.load());
+        this.openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());
+
+
         // add event handlers for all necessary menu items
         // ...
     }
@@ -113,10 +123,14 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void updateMenuBar(){
         if(this.gameModel.isStarted()){
             newMenuItem.disableProperty().setValue(false);
-            if(!this.gameModel.isGameOver())
+            if(!this.gameModel.isGameOver()) {
                 saveMenuItem.disableProperty().setValue(false);
-            else
+                saveAsMenuItem.disableProperty().setValue(false);
+            }
+            else {
                 saveMenuItem.disableProperty().setValue(true);
+                saveAsMenuItem.disableProperty().setValue(true);
+            }
         }
     }
 
