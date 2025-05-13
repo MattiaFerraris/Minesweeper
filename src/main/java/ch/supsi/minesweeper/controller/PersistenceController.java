@@ -1,10 +1,14 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.MainFx;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.model.GameModelRepository;
+import ch.supsi.minesweeper.model.JsonGameModelRepository;
 import ch.supsi.minesweeper.view.DataView;
+import javafx.stage.FileChooser;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 public class PersistenceController implements PersistanceEventHandler {
@@ -14,6 +18,8 @@ public class PersistenceController implements PersistanceEventHandler {
     private GameModel gameModel;
 
     private List<DataView> views;
+
+    private final GameModelRepository repository = new JsonGameModelRepository();
 
     private PersistenceController () {
         this.gameModel = GameModel.getInstance();
@@ -33,27 +39,50 @@ public class PersistenceController implements PersistanceEventHandler {
 
     @Override
     public void save() {
-        this.gameModel.save();
-
-        this.views.forEach(DataView::update);
+        File file = new File("saves/autosave.json");
+        try {
+            repository.save(gameModel, file);
+            this.views.forEach(DataView::update);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void saveAs() {
-        this.gameModel.saveAs(GameModel.getInstance(), MainFx.getMainStage());
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Salva come...");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
+        fileChooser.setInitialDirectory(new File("saves"));
 
+        File file = fileChooser.showSaveDialog(MainFx.getMainStage());
+        if (file != null) {
+            try {
+                repository.save(gameModel, file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override
     public void load() {
-        GameModel loaded = this.gameModel.load(MainFx.getMainStage());
-        if (loaded != null) {
-            GameModel.setInstance(loaded);
-            //aggiorno istanza model di gameController
-            GameController.getInstance().setGameModel(loaded);
-            gameModel = loaded;
-            // eventualmente aggiorna la view
-            this.views.forEach(DataView::update);
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Apri partita salvata");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
+        fileChooser.setInitialDirectory(new File("saves"));
+
+        File file = fileChooser.showOpenDialog(MainFx.getMainStage());
+        if (file != null && file.exists()) {
+            try {
+                GameModel loaded = repository.load(file);
+                GameModel.setInstance(loaded);
+                GameController.getInstance().setGameModel(loaded);
+                gameModel = loaded;
+                this.views.forEach(DataView::update);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

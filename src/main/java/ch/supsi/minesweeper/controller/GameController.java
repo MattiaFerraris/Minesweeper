@@ -6,12 +6,16 @@ import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.application.Platform;
 import javafx.stage.Stage;
+import javafx.stage.Window;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 
 import java.util.List;
 
 //TODO credo che sia meglio creare un'altro/altri controller per gestire Exit e Persistence
 
-public class GameController implements GameEventHandler, PlayerEventHandler, PersistanceEventHandler{
+public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private static GameController myself;
 
@@ -54,29 +58,14 @@ public class GameController implements GameEventHandler, PlayerEventHandler, Per
 
     @Override
     public void flag(int row, int column) {
-        if(this.gameModel.isStarted() && !this.gameModel.isGameOver()){
-            this.gameModel.flag(row, column);
-            views.forEach(DataView::update);
-        }
+        this.gameModel.flag(row, column);
+        views.forEach(DataView::update);
     }
 
     @Override
     public void quit() {
-        Platform.exit();
-    }
-
-    @Override
-    public void save() {
-
-    }
-
-    @Override
-    public void saveAs() {
-
-    }
-
-    @Override
-    public void load() {
-
+        //Platform.exit(); non usare
+        //controllo se la partita è in corso
+        //nel caso quido tutti gli stages
     }
 }

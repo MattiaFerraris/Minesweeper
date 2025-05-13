@@ -69,8 +69,12 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", bundle.getLocale());
         Date date = new Date(System.currentTimeMillis());
+
+        //FIXME non credo serva sepre stampare updated ecc....
+        this.userFeedbackBar.setText(" updated..." + dateFormat.format(date));
+
+        //Info
         updateStatistics();
-        this.userFeedbackBar.setText(this.userFeedbackBar.getText() + " updated..." + dateFormat.format(date));
     }
 
     public void updateStatistics() {
