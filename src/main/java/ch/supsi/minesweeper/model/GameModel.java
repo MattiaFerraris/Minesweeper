@@ -1,34 +1,32 @@
 package ch.supsi.minesweeper.model;
 
-import ch.supsi.minesweeper.controller.GameEventHandler;
-import ch.supsi.minesweeper.controller.PlayerEventHandler;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
-public class GameModel extends AbstractModel implements Serializable {
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class GameModel extends AbstractModel{
 
-    private static final long serialVersionUID = 1L;
     private static GameModel myself;
     private Cell[][] board;
-    private final int rowCount;
-    private final int columnCount;
-    private boolean Started;
+    private final int rowCount = 9;
+    private final int columnCount = 9;
+    private boolean started;
     private boolean gameOver;
-    private int NBombs; //can change base of difficulty
+    private int nBombs; //can change base of difficulty
     private int nFlagsPossible;
 
-    private GameModel(int rowCount, int columnCount,int NBombs) {
+    private GameModel(int nBombs) {
         super();
-        this.rowCount = rowCount;
-        this.columnCount = columnCount;
-        this.NBombs = NBombs;
-        nFlagsPossible=NBombs;
+        this.nBombs = nBombs;
+        nFlagsPossible=nBombs;
+    }
+
+    public GameModel() {
+        // Costruttore vuoto richiesto da Jackson
     }
 
     public int getRowCount() {
@@ -36,15 +34,11 @@ public class GameModel extends AbstractModel implements Serializable {
     }
 
     public boolean isStarted() {
-        return Started;
+        return started;
     }
 
     public int getColCount() {
         return columnCount;
-    }
-
-    public int getNBombs() {
-        return NBombs;
     }
 
     public boolean isGameOver() {
@@ -56,7 +50,7 @@ public class GameModel extends AbstractModel implements Serializable {
     }
 
     public static GameModel getInstance(Difficulty difficulty) {
-        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getRow(), difficulty.getColumn(), difficulty.getBombs()));
+        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getBombs()));
     }
 
     public static GameModel getInstance() {
@@ -69,6 +63,14 @@ public class GameModel extends AbstractModel implements Serializable {
 
     public Cell[][] getBoard() {
         return board;
+    }
+
+    public int getNBombs() {
+        return nBombs;
+    }
+
+    public void setNBombs(int nBombs) {
+        this.nBombs = nBombs;
     }
 
     private Cell[][] createBoard(int row, int col){
@@ -96,7 +98,7 @@ public class GameModel extends AbstractModel implements Serializable {
     }
 
     private List<Cell> getNeighbours(int row, int col) {
-       List<Cell> neighbours = new ArrayList<Cell>();
+       List<Cell> neighbours = new ArrayList<>();
 
        // Celle vicine sopra
        if(isOnBoard(row - 1, col - 1))
@@ -162,10 +164,10 @@ public class GameModel extends AbstractModel implements Serializable {
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
-        nFlagsPossible = NBombs;
+        nFlagsPossible = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali
-        while (bombCount < NBombs) {
+        while (bombCount < nBombs) {
             int row = random.nextInt(rowCount);  // Genera una riga casuale
             int col = random.nextInt(columnCount);  // Genera una colonna casuale
 
@@ -179,91 +181,33 @@ public class GameModel extends AbstractModel implements Serializable {
             }
         }
 
-        Started = true;
+        started = true;
         gameOver = false;
     }
 
     //tasto sinistro
     public void move(int row, int column) {
-        if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
-            //se c'è bandiera o già visibile non faccio nulla
-            if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
-                return;
-            board[row][column].setVisibility(CellVisibility.REVEALED);
+        //se c'è bandiera o già visibile non faccio nulla
+        if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
+            return;
+        board[row][column].setVisibility(CellVisibility.REVEALED);
 
-            if(board[row][column].getState() == CellState.MINE){
-                gameOver = true;
-            }else{
-                autoReveal(row, column);
-            }
+        if(board[row][column].getState() == CellState.MINE){
+            gameOver = true;
+        }else{
+            autoReveal(row, column);
         }
     }
 
     //tasto destro
     public void flag(int row, int column) {
-        if(!gameOver){//FIXME serve questo controllo? teoricame no ma si rompo
-            //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
-            if (board[row][column].getVisibility() != CellVisibility.FLAG && nFlagsPossible>0 && board[row][column].getVisibility() != CellVisibility.REVEALED) {
-                board[row][column].setVisibility(CellVisibility.FLAG);
-                nFlagsPossible--;
-            } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
-                board[row][column].setVisibility(CellVisibility.HIDDEN);
-                nFlagsPossible++;
-            }
+        //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
+        if (board[row][column].getVisibility() != CellVisibility.FLAG && nFlagsPossible>0 && board[row][column].getVisibility() != CellVisibility.REVEALED) {
+            board[row][column].setVisibility(CellVisibility.FLAG);
+            nFlagsPossible--;
+        } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
+            board[row][column].setVisibility(CellVisibility.HIDDEN);
+            nFlagsPossible++;
         }
     }
-
-    public void save() {
-        File dir = new File("saves");
-        if (!dir.exists()) dir.mkdirs();
-
-        File file = new File(dir, "autosave.dat");
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
-            oos.writeObject(this);
-            System.out.println("Gioco salvato con successo in: " + file.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public GameModel load(Stage stage) {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Apri partita salvata");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di salvataggio", "*.dat"));
-
-        fileChooser.setInitialDirectory(new File("saves"));
-
-        File file = fileChooser.showOpenDialog(stage);
-        if (file == null || !file.exists()) {
-            System.out.println("Nessun salvataggio selezionato.");
-            return null;
-        }
-
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
-            return (GameModel) ois.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-    public void saveAs(GameModel model, Stage stage) {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Salva partita con nome...");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("File di salvataggio", "*.dat"));
-
-        // cartella predefinita
-        fileChooser.setInitialDirectory(new File("saves"));
-
-        File file = fileChooser.showSaveDialog(stage);
-        if (file != null) {
-            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(file))) {
-                oos.writeObject(model);
-                System.out.println("Gioco salvato come: " + file.getName());
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-    }
-
 }
