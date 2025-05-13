@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.view;
 
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
@@ -13,15 +14,13 @@ import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     private static UserFeedbackViewFxml myself;
 
     private GameModel gameModel;
-    private ResourceBundle bundle; // Aggiunto per il supporto multilingue
+    private TranslationsController translationsController;
 
     @FXML
     private ScrollPane containerPane;
@@ -29,33 +28,30 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     @FXML
     private Text userFeedbackBar;
 
-    private UserFeedbackViewFxml() {
-    }
+    private UserFeedbackViewFxml() {}
 
-    public static UserFeedbackViewFxml getInstance(Locale language) {
+    public static UserFeedbackViewFxml getInstance() {
         if (myself == null) {
             myself = new UserFeedbackViewFxml();
 
             try {
                 URL fxmlUrl = UserFeedbackViewFxml.class.getResource("/userfeedbackbar.fxml");
                 if (fxmlUrl != null) {
-                    myself.bundle = ResourceBundle.getBundle("i18n.labels", language);
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl, myself.bundle);
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
                 }
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-
         return myself;
     }
 
     @Override
     public void initialize(AbstractModel model) {
         this.gameModel = (GameModel) model;
+        this.translationsController = TranslationsController.getInstance();
     }
 
     @Override
@@ -67,7 +63,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     public void update() {
         gameModel = GameModel.getInstance();
 
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", bundle.getLocale());
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
         Date date = new Date(System.currentTimeMillis());
         updateStatistics();
         this.userFeedbackBar.setText(this.userFeedbackBar.getText() + " updated..." + dateFormat.format(date));
@@ -75,9 +71,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     public void updateStatistics() {
         if (!gameModel.isGameOver()) {
-            this.userFeedbackBar.setText(bundle.getString("feedback.remaining") + ": " + gameModel.getnFlagsPossible());
+            this.userFeedbackBar.setText(translationsController.translate("feedback.remaining") + ": " + gameModel.getnFlagsPossible());
         } else {
-            this.userFeedbackBar.setText(bundle.getString("feedback.lose") + " | " + bundle.getString("feedback.newgame"));
+            this.userFeedbackBar.setText(translationsController.translate("feedback.lose") + " | " + translationsController.translate("feedback.newgame"));
         }
     }
 }

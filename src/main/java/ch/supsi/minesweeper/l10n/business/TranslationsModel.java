@@ -45,6 +45,7 @@ public class TranslationsModel implements TraslationsBusinessInterface {
         return this.translations != null;
     }
 
+
     @Override
     public String translate(String key) {
         return this.translations.getProperty(key);

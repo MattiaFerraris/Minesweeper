@@ -5,6 +5,7 @@ import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -14,8 +15,6 @@ import javafx.scene.control.MenuItem;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class MenuBarViewFxml implements ControlledFxView {
 
@@ -24,7 +23,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     private GameEventHandler gameEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
     private GameModel gameModel;
-    private ResourceBundle bundle;
+    private TranslationsController translationsController;
 
     @FXML
     private MenuBar menuBar;
@@ -55,51 +54,49 @@ public class MenuBarViewFxml implements ControlledFxView {
 
     private MenuBarViewFxml() {}
 
-    public static MenuBarViewFxml getInstance(Locale language) {
+    public static MenuBarViewFxml getInstance() {
         if (myself == null) {
             myself = new MenuBarViewFxml();
 
             try {
                 URL fxmlUrl = MenuBarViewFxml.class.getResource("/menubar.fxml");
                 if (fxmlUrl != null) {
-                    myself.bundle = ResourceBundle.getBundle("i18n.labels", language);
-                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl, myself.bundle);
+                    FXMLLoader fxmlLoader = new FXMLLoader(fxmlUrl);
                     fxmlLoader.setController(myself);
                     fxmlLoader.load();
                 }
-
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-
         return myself;
     }
 
     @Override
     public void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
-        this.createBehaviour();
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
+        this.translationsController = TranslationsController.getInstance();
 
-        // Imposta i testi localizzati
-        setLocalizedText();
+        this.createBehaviour();
+        this.setLocalizedText();
     }
 
     private void setLocalizedText() {
-        fileMenu.setText(bundle.getString("menu.file"));
-        editMenu.setText(bundle.getString("menu.edit"));
-        helpMenu.setText(bundle.getString("menu.help"));
+        // Usa TranslationsController per ottenere i testi tradotti
+        fileMenu.setText(translationsController.translate("menu.file"));
+        editMenu.setText(translationsController.translate("menu.edit"));
+        helpMenu.setText(translationsController.translate("menu.help"));
 
-        newMenuItem.setText(bundle.getString("menuitem.new"));
-        openMenuItem.setText(bundle.getString("menuitem.open"));
-        saveMenuItem.setText(bundle.getString("menuitem.save"));
-        saveAsMenuItem.setText(bundle.getString("menuitem.saveas"));
-        quitMenuItem.setText(bundle.getString("menuitem.quit"));
-        preferencesMenuItem.setText(bundle.getString("menuitem.preferences"));
-        aboutMenuItem.setText(bundle.getString("menuitem.about"));
-        helpMenuItem.setText(bundle.getString("menuitem.help"));
+        newMenuItem.setText(translationsController.translate("menuitem.new"));
+        openMenuItem.setText(translationsController.translate("menuitem.open"));
+        saveMenuItem.setText(translationsController.translate("menuitem.save"));
+        saveAsMenuItem.setText(translationsController.translate("menuitem.saveas"));
+        quitMenuItem.setText(translationsController.translate("menuitem.quit"));
+        preferencesMenuItem.setText(translationsController.translate("menuitem.preferences"));
+        aboutMenuItem.setText(translationsController.translate("menuitem.about"));
+        helpMenuItem.setText(translationsController.translate("menuitem.help"));
     }
 
     private void createBehaviour() {
@@ -119,6 +116,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void update() {
         gameModel = GameModel.getInstance();
         updateMenuBar();
+        setLocalizedText(); // Aggiorna i testi tradotti quando la vista viene aggiornata
         System.out.println(this.getClass().getSimpleName() + " updated..." + System.currentTimeMillis());
     }
 
@@ -134,5 +132,4 @@ public class MenuBarViewFxml implements ControlledFxView {
             }
         }
     }
-
 }

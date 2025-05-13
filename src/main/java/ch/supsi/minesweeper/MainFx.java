@@ -1,6 +1,9 @@
 package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.controller.*;
+import ch.supsi.minesweeper.l10n.application.PreferencesController;
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
+import ch.supsi.minesweeper.l10n.business.TranslationsModel;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
@@ -28,18 +31,23 @@ public class MainFx extends Application {
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
 
+    private final PreferencesController userPreferencesController;
+
+    private final TranslationsController translationsController;
+
+
     public MainFx() {
         // GAME MODEL
         this.gameModel = GameModel.getInstance(Difficulty.LOW);
+        //
+        userPreferencesController= PreferencesController.getInstance();
+        translationsController= TranslationsController.getInstance();
 
-        //SUPPORT LANGUAGE
-        //TODO leggerle dalle preferences
-        Locale locale = new Locale("it", "US"); // Default: inglese USA, modifica come necessario
 
         // VIEWS
-        this.menuBarView = MenuBarViewFxml.getInstance(locale);
-        this.gameBoardView = GameBoardViewFxml.getInstance(locale);
-        this.userFeedbackView = UserFeedbackViewFxml.getInstance(locale);
+        this.menuBarView = MenuBarViewFxml.getInstance();
+        this.gameBoardView = GameBoardViewFxml.getInstance();
+        this.userFeedbackView = UserFeedbackViewFxml.getInstance();
 
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
