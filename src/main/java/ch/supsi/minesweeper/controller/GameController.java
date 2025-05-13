@@ -13,8 +13,6 @@ import javafx.scene.control.ButtonType;
 
 import java.util.List;
 
-//TODO credo che sia meglio creare un'altro/altri controller per gestire Exit e Persistence
-
 public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private static GameController myself;
