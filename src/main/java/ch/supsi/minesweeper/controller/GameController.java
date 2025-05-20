@@ -3,12 +3,10 @@ package ch.supsi.minesweeper.controller;
 import ch.supsi.minesweeper.MainFx;
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
+import ch.supsi.minesweeper.view.AlertView;
 import ch.supsi.minesweeper.view.DataView;
-import javafx.application.Platform;
-import javafx.stage.Stage;
-import javafx.stage.Window;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
+import javafx.stage.Stage;
 import javafx.scene.control.ButtonType;
 
 import java.util.List;
@@ -20,6 +18,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     private GameModel gameModel;
 
     private List<DataView> views;
+
+    private AlertView alertView;
+
+    private Stage mainStage;
 
     private GameController () {
         this.gameModel = GameModel.getInstance(Difficulty.LOW);
@@ -36,14 +38,20 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
         this.gameModel = gameModel;
     }
 
-    public void initialize(List<DataView> views) {
+    public void initialize(List<DataView> views, AlertView alertView) {
         this.views = views;
+        this.alertView = alertView;
+    }
+
+    @Override
+    public void setStage(Stage mainStage) {
+        this.mainStage = mainStage;
     }
 
     @Override
     public void newGame() {
         // do whatever you must do to start a new game
-        gameModel.newGame();
+        this.gameModel.newGame();
         // then update your views
         this.views.forEach(DataView::update);
     }
@@ -61,9 +69,23 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     }
 
     @Override
+    public void maybeQuit() {
+        if (this.gameModel.isStarted() && !this.gameModel.isGameOver()) {
+            ButtonType result = alertView.showQuitConfirmation();
+            if (result.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
+                quit();
+            }
+        }
+    }
+
     public void quit() {
-        //Platform.exit(); non usare
-        //controllo se la partita è in corso
-        //nel caso quido tutti gli stages
+        try {
+            if (MainFx.getMainStage() == null) {
+                throw new IllegalStateException("Main stage is not set");
+            }
+            MainFx.getMainStage().close();
+        } catch (Exception e) {
+            System.err.println("Errore durante l'uscita dal gioco");
+        }
     }
 }

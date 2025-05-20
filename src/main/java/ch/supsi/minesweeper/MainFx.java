@@ -27,6 +27,7 @@ public class MainFx extends Application {
     private final ControlledFxView menuBarView;
     private final ControlledFxView gameBoardView;
     private final UncontrolledFxView userFeedbackView;
+    private final AlertView alertView;
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
@@ -39,7 +40,8 @@ public class MainFx extends Application {
     public MainFx() {
         // GAME MODEL
         this.gameModel = GameModel.getInstance(Difficulty.LOW);
-        //
+
+        //i18n
         userPreferencesController= PreferencesController.getInstance();
         translationsController= TranslationsController.getInstance();
 
@@ -48,6 +50,7 @@ public class MainFx extends Application {
         this.menuBarView = MenuBarViewFxml.getInstance();
         this.gameBoardView = GameBoardViewFxml.getInstance();
         this.userFeedbackView = UserFeedbackViewFxml.getInstance();
+        this.alertView = AlertView.getInstance();
 
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
@@ -58,7 +61,7 @@ public class MainFx extends Application {
         this.menuBarView.initialize(this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
         this.gameBoardView.initialize(this.playerEventHandler, this.persistanceEventHandler, this.gameModel);
         this.userFeedbackView.initialize(this.gameModel);
-        GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
+        GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView);
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
     }
 
@@ -72,10 +75,7 @@ public class MainFx extends Application {
                     // consume the window event (the main window would be closed otherwise no matter what)
                     windowEvent.consume();
 
-                    // quit the app
-                    // replace this hard close
-                    // by delegating the work to a suitable controller
-                    primaryStage.close();
+                    gameEventHandler.quit();
                 }
         );
 
@@ -96,6 +96,8 @@ public class MainFx extends Application {
         primaryStage.show();
 
         MainFx.mainStage = primaryStage;
+
+        gameEventHandler.setStage(primaryStage);
     }
 
     public static Stage getMainStage() {
