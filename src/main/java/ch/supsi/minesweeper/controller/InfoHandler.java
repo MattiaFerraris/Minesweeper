@@ -1,0 +1,30 @@
+package ch.supsi.minesweeper.controller;
+
+import ch.supsi.minesweeper.l10n.application.TranslationsController;
+import javafx.scene.control.Alert;
+
+public class InfoHandler implements EventHandler{
+
+    private final TranslationsController translationsController;
+
+    public InfoHandler() {
+        this.translationsController = TranslationsController.getInstance();
+    }
+
+    public void showAbout() {
+        Alert aboutDialog = new Alert(Alert.AlertType.INFORMATION);
+        aboutDialog.setTitle(translationsController.translate("menuitem.about"));
+        aboutDialog.setHeaderText(translationsController.translate("about.header"));
+        aboutDialog.setContentText(translationsController.translate("about.content"));
+        aboutDialog.showAndWait();
+    }
+
+    public void showHelp() {
+        Alert helpDialog = new Alert(Alert.AlertType.INFORMATION);
+        helpDialog.setTitle(translationsController.translate("menuitem.help"));
+        helpDialog.setHeaderText(translationsController.translate("help.header"));
+        helpDialog.setContentText(translationsController.translate("help.content"));
+        helpDialog.showAndWait();
+    }
+
+}

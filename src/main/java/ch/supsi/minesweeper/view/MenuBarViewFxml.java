@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
+import ch.supsi.minesweeper.controller.InfoHandler;
 import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
@@ -23,6 +24,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     private GameEventHandler gameEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
     private GameModel gameModel;
+    private InfoHandler infoHandler;
     private TranslationsController translationsController;
 
     @FXML
@@ -78,7 +80,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
         this.translationsController = TranslationsController.getInstance();
-
+        this.infoHandler = new InfoHandler();//TODO vedere se posso fare DI
         this.createBehaviour();
         this.setLocalizedText();
     }
@@ -105,6 +107,8 @@ public class MenuBarViewFxml implements ControlledFxView {
         saveAsMenuItem.setOnAction(event -> this.persistanceEventHandler.saveAs());
         quitMenuItem.setOnAction(event -> this.gameEventHandler.maybeQuit());
         openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());
+        aboutMenuItem.setOnAction(event -> this.infoHandler.showAbout());
+        helpMenuItem.setOnAction(event -> this.infoHandler.showHelp());
     }
 
     @Override
