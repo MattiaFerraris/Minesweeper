@@ -5,7 +5,6 @@ import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -15,6 +14,7 @@ import javafx.scene.control.MenuItem;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ResourceBundle;
 
 public class MenuBarViewFxml implements ControlledFxView {
 
@@ -23,7 +23,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     private GameEventHandler gameEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
     private GameModel gameModel;
-    private TranslationsController translationsController;
+    private ResourceBundle labels;
 
     @FXML
     private MenuBar menuBar;
@@ -73,30 +73,31 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
+    public void initialize(ResourceBundle labels, EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
+        this.labels = labels;
+        this.setLocalizedText();
+
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
-        this.translationsController = TranslationsController.getInstance();
 
         this.createBehaviour();
-        this.setLocalizedText();
     }
 
     private void setLocalizedText() {
         // Usa TranslationsController per ottenere i testi tradotti
-        fileMenu.setText(translationsController.translate("menu.file"));
-        editMenu.setText(translationsController.translate("menu.edit"));
-        helpMenu.setText(translationsController.translate("menu.help"));
+        fileMenu.setText(labels.getString("menu.file"));
+        editMenu.setText(labels.getString("menu.edit"));
+        helpMenu.setText(labels.getString("menu.help"));
 
-        newMenuItem.setText(translationsController.translate("menuitem.new"));
-        openMenuItem.setText(translationsController.translate("menuitem.open"));
-        saveMenuItem.setText(translationsController.translate("menuitem.save"));
-        saveAsMenuItem.setText(translationsController.translate("menuitem.saveas"));
-        quitMenuItem.setText(translationsController.translate("menuitem.quit"));
-        preferencesMenuItem.setText(translationsController.translate("menuitem.preferences"));
-        aboutMenuItem.setText(translationsController.translate("menuitem.about"));
-        helpMenuItem.setText(translationsController.translate("menuitem.help"));
+        newMenuItem.setText(labels.getString("menuitem.new"));
+        openMenuItem.setText(labels.getString("menuitem.open"));
+        saveMenuItem.setText(labels.getString("menuitem.save"));
+        saveAsMenuItem.setText(labels.getString("menuitem.saveas"));
+        quitMenuItem.setText(labels.getString("menuitem.quit"));
+        preferencesMenuItem.setText(labels.getString("menuitem.preferences"));
+        aboutMenuItem.setText(labels.getString("menuitem.about"));
+        helpMenuItem.setText(labels.getString("menuitem.help"));
     }
 
     private void createBehaviour() {

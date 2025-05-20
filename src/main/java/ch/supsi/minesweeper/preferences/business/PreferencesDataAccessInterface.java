@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.l10n.business;
+package ch.supsi.minesweeper.preferences.business;
 
 import java.util.Properties;
 

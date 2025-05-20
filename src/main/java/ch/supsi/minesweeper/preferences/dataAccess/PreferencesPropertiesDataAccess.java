@@ -1,7 +1,7 @@
-package ch.supsi.minesweeper.l10n.dataAccess;
+package ch.supsi.minesweeper.preferences.dataAccess;
 
 
-import ch.supsi.minesweeper.l10n.business.PreferencesDataAccessInterface;
+import ch.supsi.minesweeper.preferences.business.PreferencesDataAccessInterface;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -17,7 +17,7 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
 
     private static final String userHomeDirectory = System.getProperty("user.home");
 
-    private static final String preferencesDirectory = ".l10ndemo";
+    private static final String preferencesDirectory = ".minesweeper_preferences";
 
     private static final String preferencesFile = "preferences.properties";
 
@@ -51,7 +51,7 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
             return Files.createDirectories(this.getUserPreferencesDirectoryPath());
 
         } catch (IOException ignoredForDemoPurposes) {
-            ;
+            System.err.println(ignoredForDemoPurposes.getMessage());
         }
 
         return null;

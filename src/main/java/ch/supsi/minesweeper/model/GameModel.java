@@ -49,8 +49,8 @@ public class GameModel extends AbstractModel{
         return nFlagsPossible;
     }
 
-    public static GameModel getInstance(Difficulty difficulty) {
-        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getBombs()));
+    public static GameModel getInstance(int nBombs) {
+        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(nBombs));
     }
 
     public static GameModel getInstance() {

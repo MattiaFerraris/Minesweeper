@@ -1,6 +1,5 @@
 package ch.supsi.minesweeper.view;
 
-import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.GameModel;
 import javafx.fxml.FXML;
@@ -14,13 +13,15 @@ import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.ResourceBundle;
 
 public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     private static UserFeedbackViewFxml myself;
 
     private GameModel gameModel;
-    private TranslationsController translationsController;
+
+    private ResourceBundle labels;
 
     @FXML
     private ScrollPane containerPane;
@@ -49,9 +50,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     }
 
     @Override
-    public void initialize(AbstractModel model) {
+    public void initialize(ResourceBundle labels, AbstractModel model) {
+        this.labels = labels;
         this.gameModel = (GameModel) model;
-        this.translationsController = TranslationsController.getInstance();
     }
 
     @Override
@@ -75,9 +76,9 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     public void updateStatistics() {
         if (!gameModel.isGameOver()) {
-            this.userFeedbackBar.setText(translationsController.translate("feedback.remaining") + ": " + gameModel.getnFlagsPossible());
+            this.userFeedbackBar.setText(labels.getString("feedback.remaining") + ": " + gameModel.getnFlagsPossible());
         } else {
-            this.userFeedbackBar.setText(translationsController.translate("feedback.lose") + " | " + translationsController.translate("feedback.newgame"));
+            this.userFeedbackBar.setText(labels.getString("feedback.lose") + " | " + labels.getString("feedback.newgame"));
         }
     }
 }

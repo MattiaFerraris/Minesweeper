@@ -1,16 +1,14 @@
-package ch.supsi.minesweeper.l10n.application;
+package ch.supsi.minesweeper.preferences.application;
 
-import ch.supsi.minesweeper.l10n.business.PreferencesModel;
+import ch.supsi.minesweeper.preferences.business.PreferencesModel;
 
 public class PreferencesController {
 
     private static PreferencesController myself;
 
-    private final PreferencesBusinessInterface preferencesModel;
+    private static final PreferencesBusinessInterface preferencesModel = PreferencesModel.getInstance();
 
-    protected PreferencesController() {
-        this.preferencesModel = PreferencesModel.getInstance();
-    }
+    protected PreferencesController() {}
 
     public static PreferencesController getInstance() {
         if (myself == null) {
@@ -27,7 +25,7 @@ public class PreferencesController {
      * @return String
      */
     public Object getPreference(String key) {
-        return this.preferencesModel.getPreference(key);
+        return preferencesModel.getPreference(key);
     }
 
 }

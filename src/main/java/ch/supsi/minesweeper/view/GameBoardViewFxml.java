@@ -3,7 +3,6 @@ package ch.supsi.minesweeper.view;
 import ch.supsi.minesweeper.controller.EventHandler;
 import ch.supsi.minesweeper.controller.PersistanceEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
-import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,13 +18,14 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Objects;
+import java.util.ResourceBundle;
 
 public class GameBoardViewFxml implements ControlledFxView {
 
     private static GameBoardViewFxml myself;
     private PlayerEventHandler playerEventHandler;
     private GameModel gameModel;
-    private TranslationsController translationsController; // Aggiunto TranslationsController
+    private ResourceBundle labels;
 
     private int rows;
     private int cols;
@@ -78,10 +78,10 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
+    public void initialize(ResourceBundle labels, EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model) {
         this.playerEventHandler = (PlayerEventHandler) eventHandler;
         this.gameModel = (GameModel) model;
-        this.translationsController = TranslationsController.getInstance(); // Inizializza il TranslationsController
+        this.labels = labels;
         this.rows = gameModel.getRowCount();
         this.cols = gameModel.getColCount();
         this.cells = new Button[rows][cols];

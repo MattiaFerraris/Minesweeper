@@ -22,7 +22,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     private List<DataView> views;
 
     private GameController () {
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
+        this.gameModel = GameModel.getInstance();
     }
 
     public static GameController getInstance() {

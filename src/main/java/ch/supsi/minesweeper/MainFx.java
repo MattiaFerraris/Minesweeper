@@ -1,11 +1,8 @@
 package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.controller.*;
-import ch.supsi.minesweeper.l10n.application.PreferencesController;
-import ch.supsi.minesweeper.l10n.application.TranslationsController;
-import ch.supsi.minesweeper.l10n.business.TranslationsModel;
+import ch.supsi.minesweeper.preferences.application.PreferencesController;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.*;
 import javafx.application.Application;
@@ -19,7 +16,9 @@ import java.util.ResourceBundle;
 
 public class MainFx extends Application {
 
-    public static final String APP_TITLE = "mine sweeper";
+    private final PreferencesController userPreferencesController;
+
+    public static final String APP_TITLE = "Mine Sweeper";
 
     private static Stage mainStage;
 
@@ -31,18 +30,18 @@ public class MainFx extends Application {
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
 
-    private final PreferencesController userPreferencesController;
-
-    private final TranslationsController translationsController;
-
+    private final ResourceBundle labels;
 
     public MainFx() {
-        // GAME MODEL
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
-        //
+        // PREFERENCES
         userPreferencesController= PreferencesController.getInstance();
-        translationsController= TranslationsController.getInstance();
+        String languageTag = userPreferencesController.getPreference("language-tag").toString();
+        String minesCount = userPreferencesController.getPreference("mines-count").toString();
 
+        labels = ResourceBundle.getBundle("i18n.labels", Locale.forLanguageTag(languageTag));
+
+        // GAME MODEL
+        this.gameModel = GameModel.getInstance(Integer.parseInt(minesCount));
 
         // VIEWS
         this.menuBarView = MenuBarViewFxml.getInstance();
@@ -55,9 +54,9 @@ public class MainFx extends Application {
         this.persistanceEventHandler = PersistenceController.getInstance();
 
         // SCAFFOLDING of M-V-C
-        this.menuBarView.initialize(this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
-        this.gameBoardView.initialize(this.playerEventHandler, this.persistanceEventHandler, this.gameModel);
-        this.userFeedbackView.initialize(this.gameModel);
+        this.menuBarView.initialize(labels, this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
+        this.gameBoardView.initialize(labels, this.playerEventHandler, this.persistanceEventHandler, this.gameModel);
+        this.userFeedbackView.initialize(labels, this.gameModel);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
     }

@@ -1,10 +1,6 @@
-package ch.supsi.minesweeper.l10n.application;
+package ch.supsi.minesweeper.preferences.application;
 
 
 public interface PreferencesBusinessInterface {
-
-    String getCurrentLanguage();
-
     Object getPreference(String key);
-
 }
