@@ -5,6 +5,15 @@ import javafx.scene.control.Alert;
 
 public class InfoHandler implements EventHandler{
 
+    public static InfoHandler myself;
+
+    public static InfoHandler getInstance() {
+        if (myself == null) {
+            myself = new InfoHandler();
+        }
+        return myself;
+    }
+
     private final TranslationsController translationsController;
 
     public InfoHandler() {

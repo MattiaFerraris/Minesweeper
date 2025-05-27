@@ -80,7 +80,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
         this.translationsController = TranslationsController.getInstance();
-        this.infoHandler = new InfoHandler();//TODO vedere se posso fare DI
+        this.infoHandler = InfoHandler.getInstance();
         this.createBehaviour();
         this.setLocalizedText();
     }
@@ -127,7 +127,7 @@ public class MenuBarViewFxml implements ControlledFxView {
     public void updateMenuBar() {
         if (this.gameModel.isStarted()) {
             newMenuItem.disableProperty().setValue(false);
-            if (!this.gameModel.isGameOver()) {
+            if (!this.gameModel.isGameOver() || !this.gameModel.isGameWon()) {
                 saveMenuItem.disableProperty().setValue(false);
                 saveAsMenuItem.disableProperty().setValue(false);
             } else {

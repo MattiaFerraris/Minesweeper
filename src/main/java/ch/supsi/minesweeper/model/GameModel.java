@@ -16,6 +16,7 @@ public class GameModel extends AbstractModel{
     private final int columnCount = 9;
     private boolean started;
     private boolean gameOver;
+    private boolean gameWon;
     private int nBombs; //can change base of difficulty
     private int nFlagsPossible;
 
@@ -49,6 +50,15 @@ public class GameModel extends AbstractModel{
         return nFlagsPossible;
     }
 
+    public boolean isGameWon() {
+        return gameWon;
+    }
+
+    public void setGameWon(boolean gameWon) {
+        this.gameWon = gameWon;
+    }
+
+    //TODO da rivedere
     public static GameModel getInstance(Difficulty difficulty) {
         return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getBombs()));
     }
@@ -185,17 +195,38 @@ public class GameModel extends AbstractModel{
         gameOver = false;
     }
 
+    private void checkWin() {
+        // Controlla se tutte le celle non-mine sono state scoperte
+        for (int i = 0; i < rowCount; i++) {
+            for (int j = 0; j < columnCount; j++) {
+                Cell cell = board[i][j];
+                // Se una cella non è una mina e non è stata scoperta, non abbiamo ancora vinto
+                if (cell.getState() != CellState.MINE && cell.getVisibility() != CellVisibility.REVEALED) {
+                    return;
+                }
+            }
+        }
+
+        // Se arriviamo qui, tutte le celle non-mine sono state scoperte
+        gameOver = true;
+        gameWon = true;
+    }
+
     //tasto sinistro
     public void move(int row, int column) {
-        //se c'è bandiera o già visibile non faccio nulla
-        if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
+        // Se c'è bandiera o già visibile non faccio nulla
+        if (board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility() == CellVisibility.REVEALED) {
             return;
+        }
+
         board[row][column].setVisibility(CellVisibility.REVEALED);
 
-        if(board[row][column].getState() == CellState.MINE){
+        if (board[row][column].getState() == CellState.MINE) {
             gameOver = true;
-        }else{
+            gameWon = false; // Sconfitta
+        } else {
             autoReveal(row, column);
+            checkWin(); // Controlla la vittoria dopo ogni mossa
         }
     }
 

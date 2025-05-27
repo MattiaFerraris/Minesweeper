@@ -129,6 +129,8 @@ public class GameBoardViewFxml implements ControlledFxView {
                     cellButton.setGraphic(createImageView("/images/Minesweeper_unopened_square.png"));
                 }
                 cellButton.setDisable(gameModel.isGameOver());
+                if(gameModel.isGameWon())
+                    cellButton.setDisable(gameModel.isGameWon());
             }
         }
     }
