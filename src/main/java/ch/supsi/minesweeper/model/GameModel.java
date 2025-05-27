@@ -17,12 +17,12 @@ public class GameModel extends AbstractModel{
     private boolean started;
     private boolean gameOver;
     private int nBombs; //can change base of difficulty
-    private int nFlagsPossible;
+    private int nFlags;
 
     private GameModel(int nBombs) {
         super();
         this.nBombs = nBombs;
-        nFlagsPossible=nBombs;
+        nFlags=nBombs;
     }
 
     public GameModel() {
@@ -45,8 +45,8 @@ public class GameModel extends AbstractModel{
         return gameOver;
     }
 
-    public int getnFlagsPossible() {
-        return nFlagsPossible;
+    public int getnFlags() {
+        return nFlags;
     }
 
     public static GameModel getInstance(int minesCount) {
@@ -164,7 +164,7 @@ public class GameModel extends AbstractModel{
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
-        nFlagsPossible = nBombs;
+        nFlags = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali
         while (bombCount < nBombs) {
@@ -202,12 +202,12 @@ public class GameModel extends AbstractModel{
     //tasto destro
     public void flag(int row, int column) {
         //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
-        if (board[row][column].getVisibility() != CellVisibility.FLAG && nFlagsPossible>0 && board[row][column].getVisibility() != CellVisibility.REVEALED) {
+        if (board[row][column].getVisibility() != CellVisibility.FLAG && board[row][column].getVisibility() != CellVisibility.REVEALED) {
             board[row][column].setVisibility(CellVisibility.FLAG);
-            nFlagsPossible--;
+            nFlags--;
         } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
             board[row][column].setVisibility(CellVisibility.HIDDEN);
-            nFlagsPossible++;
+            nFlags++;
         }
     }
 }

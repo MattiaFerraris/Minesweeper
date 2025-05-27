@@ -38,6 +38,7 @@ public class MainFx extends Application {
         userPreferencesController= PreferencesController.getInstance();
         final int minesCount = Integer.parseInt(userPreferencesController.getPreference("mines-count").toString());
         translationsController= TranslationsController.getInstance();
+        // FIXME il translationController non è utilizzato!
 
         // GAME MODEL
         this.gameModel = GameModel.getInstance(minesCount);

@@ -75,7 +75,7 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
 
     public void updateStatistics() {
         if (!gameModel.isGameOver()) {
-            this.userFeedbackBar.setText(translationsController.translate("feedback.remaining") + ": " + gameModel.getnFlagsPossible());
+            this.userFeedbackBar.setText(translationsController.translate("feedback.remaining") + ": " + gameModel.getnFlags());
         } else {
             this.userFeedbackBar.setText(translationsController.translate("feedback.lose") + " | " + translationsController.translate("feedback.newgame"));
         }
