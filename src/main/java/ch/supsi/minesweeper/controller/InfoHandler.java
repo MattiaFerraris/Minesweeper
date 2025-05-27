@@ -20,6 +20,7 @@ public class InfoHandler implements EventHandler{
         this.translationsController = TranslationsController.getInstance();
     }
 
+    //TODO spostare questo in una view
     public void showAbout() {
         Alert aboutDialog = new Alert(Alert.AlertType.INFORMATION);
         aboutDialog.setTitle(translationsController.translate("menuitem.about"));
@@ -28,6 +29,7 @@ public class InfoHandler implements EventHandler{
         aboutDialog.showAndWait();
     }
 
+    //TODO anche questo da spostare in una view
     public void showHelp() {
         Alert helpDialog = new Alert(Alert.AlertType.INFORMATION);
         helpDialog.setTitle(translationsController.translate("menuitem.help"));
