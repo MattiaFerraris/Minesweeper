@@ -3,9 +3,7 @@ package ch.supsi.minesweeper;
 import ch.supsi.minesweeper.controller.*;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.l10n.application.TranslationsController;
-import ch.supsi.minesweeper.l10n.business.TranslationsModel;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.*;
 import javafx.application.Application;
@@ -14,8 +12,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class MainFx extends Application {
 
@@ -38,13 +34,13 @@ public class MainFx extends Application {
 
 
     public MainFx() {
-        // GAME MODEL
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
-
         //i18n
         userPreferencesController= PreferencesController.getInstance();
+        final int minesCount = Integer.parseInt(userPreferencesController.getPreference("mines-count").toString());
         translationsController= TranslationsController.getInstance();
 
+        // GAME MODEL
+        this.gameModel = GameModel.getInstance(minesCount);
 
         // VIEWS
         this.menuBarView = MenuBarViewFxml.getInstance();

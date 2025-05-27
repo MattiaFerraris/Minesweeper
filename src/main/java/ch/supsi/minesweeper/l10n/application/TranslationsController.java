@@ -14,8 +14,7 @@ public class TranslationsController {
     protected TranslationsController() {
         this.preferencesModel = PreferencesModel.getInstance();
         this.translationsModel = TranslationsModel.getInstance();
-        //FIXME non legge dalle preferenze
-        this.translationsModel.changeLanguage(preferencesModel.getPreference("locale").toString());
+        this.translationsModel.changeLanguage(preferencesModel.getPreference("language-tag").toString());
     }
 
     public static TranslationsController getInstance() {

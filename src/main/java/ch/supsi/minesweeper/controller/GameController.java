@@ -1,7 +1,6 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.MainFx;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.AlertView;
 import ch.supsi.minesweeper.view.DataView;
@@ -24,7 +23,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     private Stage mainStage;
 
     private GameController () {
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
+        this.gameModel = GameModel.getInstance();
     }
 
     public static GameController getInstance() {
