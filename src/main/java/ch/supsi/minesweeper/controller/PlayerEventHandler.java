@@ -2,10 +2,7 @@ package ch.supsi.minesweeper.controller;
 
 public interface PlayerEventHandler extends EventHandler {
 
-    void move(int row, int column);
-    void flag(int row, int column);
-
-    // add all the relevant missing behaviours
-    // ...
+    void moveHandler(int row, int column);
+    void flagHandler(int row, int column);
 
 }

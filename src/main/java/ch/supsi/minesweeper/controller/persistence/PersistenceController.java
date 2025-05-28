@@ -1,9 +1,10 @@
-package ch.supsi.minesweeper.controller;
+package ch.supsi.minesweeper.controller.persistence;
 
 import ch.supsi.minesweeper.MainFx;
+import ch.supsi.minesweeper.controller.GameController;
 import ch.supsi.minesweeper.model.GameModel;
-import ch.supsi.minesweeper.model.GameModelRepository;
-import ch.supsi.minesweeper.model.JsonGameModelRepository;
+import ch.supsi.minesweeper.model.repo.GameModelRepository;
+import ch.supsi.minesweeper.model.repo.JsonGameModelRepository;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.stage.FileChooser;
 

@@ -1,5 +1,8 @@
 package ch.supsi.minesweeper.model;
 
+import ch.supsi.minesweeper.model.cell.Cell;
+import ch.supsi.minesweeper.model.cell.CellState;
+import ch.supsi.minesweeper.model.cell.CellVisibility;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.ArrayList;
@@ -8,7 +11,7 @@ import java.util.Objects;
 import java.util.Random;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class GameModel extends AbstractModel{
+public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
     private static GameModel myself;
     private Cell[][] board;
@@ -165,6 +168,7 @@ public class GameModel extends AbstractModel{
         }
     }
 
+    @Override
     public void newGame() {
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
@@ -213,6 +217,7 @@ public class GameModel extends AbstractModel{
     }
 
     //tasto sinistro
+    @Override
     public void move(int row, int column) {
         // Se c'è bandiera o già visibile non faccio nulla
         if (board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility() == CellVisibility.REVEALED) {
@@ -231,9 +236,10 @@ public class GameModel extends AbstractModel{
     }
 
     //tasto destro
+    @Override
     public void flag(int row, int column) {
         //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
-        if (board[row][column].getVisibility() != CellVisibility.FLAG && nFlagsPossible>0 && board[row][column].getVisibility() != CellVisibility.REVEALED) {
+        if (board[row][column].getVisibility() != CellVisibility.FLAG && board[row][column].getVisibility() != CellVisibility.REVEALED) {
             board[row][column].setVisibility(CellVisibility.FLAG);
             nFlagsPossible--;
         } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo

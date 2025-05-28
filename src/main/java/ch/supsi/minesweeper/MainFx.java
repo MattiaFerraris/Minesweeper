@@ -1,21 +1,24 @@
 package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.controller.*;
+import ch.supsi.minesweeper.controller.info.InfoController;
+import ch.supsi.minesweeper.controller.info.InfoHandler;
+import ch.supsi.minesweeper.controller.persistence.PersistanceEventHandler;
+import ch.supsi.minesweeper.controller.persistence.PersistenceController;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.l10n.application.TranslationsController;
-import ch.supsi.minesweeper.l10n.business.TranslationsModel;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.*;
+import ch.supsi.minesweeper.view.info.AboutView;
+import ch.supsi.minesweeper.view.info.HelpView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class MainFx extends Application {
 
@@ -28,9 +31,12 @@ public class MainFx extends Application {
     private final ControlledFxView gameBoardView;
     private final UncontrolledFxView userFeedbackView;
     private final AlertView alertView;
+    private final AboutView aboutView;
+    private final HelpView helpView;
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
+    private final InfoHandler infoHandler;
 
     private final PreferencesController userPreferencesController;
 
@@ -51,11 +57,14 @@ public class MainFx extends Application {
         this.gameBoardView = GameBoardViewFxml.getInstance();
         this.userFeedbackView = UserFeedbackViewFxml.getInstance();
         this.alertView = AlertView.getInstance();
+        this.aboutView = AboutView.getInstance();
+        this.helpView = HelpView.getInstance();
 
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
         this.playerEventHandler = GameController.getInstance();
         this.persistanceEventHandler = PersistenceController.getInstance();
+        this.infoHandler = InfoController.getInstance();
 
         // SCAFFOLDING of M-V-C
         this.menuBarView.initialize(this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
@@ -63,6 +72,7 @@ public class MainFx extends Application {
         this.userFeedbackView.initialize(this.gameModel);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView);
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
+        InfoController.getInstance().initialize(this.aboutView, this.helpView);
     }
 
     @Override
@@ -75,7 +85,7 @@ public class MainFx extends Application {
                     // consume the window event (the main window would be closed otherwise no matter what)
                     windowEvent.consume();
 
-                    gameEventHandler.quit();
+                    gameEventHandler.quitHandler();
                 }
         );
 

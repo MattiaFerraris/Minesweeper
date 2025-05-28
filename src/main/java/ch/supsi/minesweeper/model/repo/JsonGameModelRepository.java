@@ -1,5 +1,6 @@
-package ch.supsi.minesweeper.model;
+package ch.supsi.minesweeper.model.repo;
 
+import ch.supsi.minesweeper.model.GameModel;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;

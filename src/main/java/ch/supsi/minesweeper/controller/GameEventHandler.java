@@ -6,13 +6,10 @@ public interface GameEventHandler extends EventHandler {
 
     void setStage(Stage stage);
 
-    void newGame();
+    void newGameHandler();
 
-    void maybeQuit();
+    void maybeQuitHandler();
 
-    void quit();
-
-    // add all the relevant missing behaviours
-    // ...
+    void quitHandler();
 
 }

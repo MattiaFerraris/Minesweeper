@@ -1,10 +1,13 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
-import ch.supsi.minesweeper.controller.PersistanceEventHandler;
+import ch.supsi.minesweeper.controller.persistence.PersistanceEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;
 import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.*;
+import ch.supsi.minesweeper.model.cell.Cell;
+import ch.supsi.minesweeper.model.cell.CellState;
+import ch.supsi.minesweeper.model.cell.CellVisibility;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -69,8 +72,8 @@ public class GameBoardViewFxml implements ControlledFxView {
 
                 cellButton.setOnMouseClicked(event -> {
                     switch (event.getButton()) {
-                        case PRIMARY -> playerEventHandler.move(finalRow, finalCol);
-                        case SECONDARY -> playerEventHandler.flag(finalRow, finalCol);
+                        case PRIMARY -> playerEventHandler.moveHandler(finalRow, finalCol);
+                        case SECONDARY -> playerEventHandler.flagHandler(finalRow, finalCol);
                     }
                 });
             }

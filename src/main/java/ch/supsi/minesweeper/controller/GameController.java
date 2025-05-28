@@ -21,6 +21,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private AlertView alertView;
 
+    //TODO controllare se serve
     private Stage mainStage;
 
     private GameController () {
@@ -49,7 +50,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     }
 
     @Override
-    public void newGame() {
+    public void newGameHandler() {
         // do whatever you must do to start a new game
         this.gameModel.newGame();
         // then update your views
@@ -57,28 +58,28 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     }
 
     @Override
-    public void move(int row, int column) {
+    public void moveHandler(int row, int column) {
         this.gameModel.move(row, column);
         views.forEach(DataView::update);
     }
 
     @Override
-    public void flag(int row, int column) {
+    public void flagHandler(int row, int column) {
         this.gameModel.flag(row, column);
         views.forEach(DataView::update);
     }
 
     @Override
-    public void maybeQuit() {
+    public void maybeQuitHandler() {
         if (this.gameModel.isStarted() && !this.gameModel.isGameOver()) {
             ButtonType result = alertView.showQuitConfirmation();
             if (result.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
-                quit();
+                quitHandler();
             }
         }
     }
 
-    public void quit() {
+    public void quitHandler() {
         try {
             if (MainFx.getMainStage() == null) {
                 throw new IllegalStateException("Main stage is not set");
