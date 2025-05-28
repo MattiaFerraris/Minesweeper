@@ -7,6 +7,7 @@ import ch.supsi.minesweeper.model.repo.GameModelRepository;
 import ch.supsi.minesweeper.model.repo.JsonGameModelRepository;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,6 +23,13 @@ public class PersistenceController implements PersistanceEventHandler {
 
     private final GameModelRepository repository = new JsonGameModelRepository();
 
+    private Stage mainStage;
+
+    @Override
+    public void setStage(Stage mainStage) {
+        this.mainStage = mainStage;
+    }
+
     private PersistenceController () {
         this.gameModel = GameModel.getInstance();
     }
@@ -36,7 +44,6 @@ public class PersistenceController implements PersistanceEventHandler {
     public void initialize(List<DataView> views) {
         this.views = views;
     }
-
 
     @Override
     public void save() {
@@ -56,7 +63,7 @@ public class PersistenceController implements PersistanceEventHandler {
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
         fileChooser.setInitialDirectory(new File("saves"));
 
-        File file = fileChooser.showSaveDialog(MainFx.getMainStage());
+        File file = fileChooser.showSaveDialog(mainStage);
         if (file != null) {
             try {
                 repository.save(gameModel, file);
@@ -73,7 +80,7 @@ public class PersistenceController implements PersistanceEventHandler {
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
         fileChooser.setInitialDirectory(new File("saves"));
 
-        File file = fileChooser.showOpenDialog(MainFx.getMainStage());
+        File file = fileChooser.showOpenDialog(mainStage);
         if (file != null && file.exists()) {
             try {
                 GameModel loaded = repository.load(file);

@@ -21,9 +21,9 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private AlertView alertView;
 
-    //TODO controllare se serve
     private Stage mainStage;
 
+    //TODO ma la difficulty quindi è da togliere? questa parte è da cambiare
     private GameController () {
         this.gameModel = GameModel.getInstance(Difficulty.LOW);
     }
@@ -77,14 +77,17 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
                 quitHandler();
             }
         }
+        else{
+            quitHandler();
+        }
     }
 
     public void quitHandler() {
         try {
-            if (MainFx.getMainStage() == null) {
+            if (mainStage == null) {
                 throw new IllegalStateException("Main stage is not set");
             }
-            MainFx.getMainStage().close();
+            mainStage.close();
         } catch (Exception e) {
             System.err.println("Errore durante l'uscita dal gioco");
         }

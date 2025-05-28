@@ -108,11 +108,9 @@ public class MainFx extends Application {
         MainFx.mainStage = primaryStage;
 
         gameEventHandler.setStage(primaryStage);
+        persistanceEventHandler.setStage(primaryStage);
     }
 
-    public static Stage getMainStage() {
-        return mainStage;
-    }
 
     public static void main(String[] args) {
         launch(args);
