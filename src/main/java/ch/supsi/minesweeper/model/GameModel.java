@@ -21,12 +21,12 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     private boolean gameOver;
     private boolean gameWon;
     private int nBombs; //can change base of difficulty
-    private int nFlagsPossible;
+    private int nFlags;
 
     private GameModel(int nBombs) {
         super();
         this.nBombs = nBombs;
-        nFlagsPossible=nBombs;
+        nFlags=nBombs;
     }
 
     public GameModel() {
@@ -49,8 +49,12 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
         return gameOver;
     }
 
-    public int getnFlagsPossible() {
-        return nFlagsPossible;
+    public int getnFlags() {
+        return nFlags;
+    }
+
+    public static GameModel getInstance(int minesCount) {
+        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(minesCount));
     }
 
     public boolean isGameWon() {
@@ -59,11 +63,6 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
     public void setGameWon(boolean gameWon) {
         this.gameWon = gameWon;
-    }
-
-    //TODO da rivedere
-    public static GameModel getInstance(Difficulty difficulty) {
-        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(difficulty.getBombs()));
     }
 
     public static GameModel getInstance() {
@@ -178,7 +177,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
-        nFlagsPossible = nBombs;
+        nFlags = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali
         while (bombCount < nBombs) {
@@ -219,11 +218,9 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     //tasto sinistro
     @Override
     public void move(int row, int column) {
-        // Se c'è bandiera o già visibile non faccio nulla
-        if (board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility() == CellVisibility.REVEALED) {
+        //se c'è bandiera o già visibile non faccio nulla
+        if(board[row][column].getVisibility() == CellVisibility.FLAG || board[row][column].getVisibility()==CellVisibility.REVEALED)
             return;
-        }
-
         board[row][column].setVisibility(CellVisibility.REVEALED);
 
         if (board[row][column].getState() == CellState.MINE) {
@@ -241,10 +238,10 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
         //controllo se posso mettere altre flag e se la cassella non è stata già REVEALED o FLAG
         if (board[row][column].getVisibility() != CellVisibility.FLAG && board[row][column].getVisibility() != CellVisibility.REVEALED) {
             board[row][column].setVisibility(CellVisibility.FLAG);
-            nFlagsPossible--;
+            nFlags--;
         } else if(board[row][column].getVisibility()==CellVisibility.FLAG){//se no tolgo
             board[row][column].setVisibility(CellVisibility.HIDDEN);
-            nFlagsPossible++;
+            nFlags++;
         }
     }
 }

@@ -1,7 +1,6 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.MainFx;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.AlertView;
 import ch.supsi.minesweeper.view.DataView;
@@ -25,7 +24,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
 
     //TODO ma la difficulty quindi è da togliere? questa parte è da cambiare
     private GameController () {
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
+        this.gameModel = GameModel.getInstance();
     }
 
     public static GameController getInstance() {

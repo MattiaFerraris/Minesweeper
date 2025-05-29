@@ -8,7 +8,6 @@ import ch.supsi.minesweeper.controller.persistence.PersistenceController;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.model.AbstractModel;
-import ch.supsi.minesweeper.model.Difficulty;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.*;
 import ch.supsi.minesweeper.view.info.AboutView;
@@ -44,13 +43,14 @@ public class MainFx extends Application {
 
 
     public MainFx() {
-        // GAME MODEL
-        this.gameModel = GameModel.getInstance(Difficulty.LOW);
-
         //i18n
         userPreferencesController= PreferencesController.getInstance();
+        final int minesCount = Integer.parseInt(userPreferencesController.getPreference("mines-count").toString());
         translationsController= TranslationsController.getInstance();
+        // FIXME il translationController non è utilizzato!
 
+        // GAME MODEL
+        this.gameModel = GameModel.getInstance(minesCount);
 
         // VIEWS
         this.menuBarView = MenuBarViewFxml.getInstance();
