@@ -3,10 +3,7 @@ package ch.supsi.minesweeper.l10n.dataAccess;
 
 import ch.supsi.minesweeper.l10n.business.PreferencesDataAccessInterface;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -135,6 +132,18 @@ public class PreferencesPropertiesDataAccess implements PreferencesDataAccessInt
 
         // return the properties object with the loaded preferences
         return userPreferences;
+    }
+
+    @Override
+    public void updatePreferences(){
+        FileOutputStream outputStream = null;
+        try {
+            outputStream = new FileOutputStream(String.valueOf(this.getUserPreferencesFilePath()));
+            userPreferences.store(outputStream, null);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

@@ -73,6 +73,7 @@ public class PreferencesView {
             preferencesController.setCurrentLanguage(lingua);
             preferencesController.setCurrentMines(bombe);
 
+            preferencesController.updateProperties();
             stage.close();
         });
 

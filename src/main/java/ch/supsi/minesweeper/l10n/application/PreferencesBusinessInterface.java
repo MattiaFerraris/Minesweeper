@@ -15,4 +15,5 @@ public interface PreferencesBusinessInterface {
 
     Object getPreference(String key);
 
+    void updateProperties();
 }

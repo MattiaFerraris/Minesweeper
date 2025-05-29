@@ -1,6 +1,7 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.MainFx;
+import ch.supsi.minesweeper.l10n.application.PreferencesController;
 import ch.supsi.minesweeper.model.GameModel;
 import ch.supsi.minesweeper.view.AlertView;
 import ch.supsi.minesweeper.view.DataView;
@@ -22,6 +23,8 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private Stage mainStage;
 
+    private PreferencesController preferencesController;
+
     //TODO ma la difficulty quindi è da togliere? questa parte è da cambiare
     private GameController () {
         this.gameModel = GameModel.getInstance();
@@ -38,9 +41,10 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
         this.gameModel = gameModel;
     }
 
-    public void initialize(List<DataView> views, AlertView alertView) {
+    public void initialize(List<DataView> views, AlertView alertView, PreferencesController preferencesController) {
         this.views = views;
         this.alertView = alertView;
+        this.preferencesController = preferencesController;
     }
 
     @Override
@@ -51,7 +55,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     @Override
     public void newGameHandler() {
         // do whatever you must do to start a new game
-        this.gameModel.newGame();
+        this.gameModel.newGame(preferencesController.getCurrentMines());
         // then update your views
         this.views.forEach(DataView::update);
     }

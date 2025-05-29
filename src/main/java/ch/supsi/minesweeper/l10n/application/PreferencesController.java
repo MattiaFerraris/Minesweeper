@@ -59,4 +59,8 @@ public class PreferencesController {
     public void showPreferences() {
         preferencesView.show();
     }
+
+    public void updateProperties() {
+        preferencesModel.updateProperties();
+    }
 }

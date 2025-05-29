@@ -86,6 +86,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.gameModel = (GameModel) model;
         this.translationsController = TranslationsController.getInstance();
         this.preferencesController = PreferencesController.getInstance();
+        this.infoHandler = InfoController.getInstance();
         this.createBehaviour();
         this.setLocalizedText();
     }

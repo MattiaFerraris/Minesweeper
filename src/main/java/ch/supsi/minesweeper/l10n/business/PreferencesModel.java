@@ -51,6 +51,11 @@ public class PreferencesModel implements PreferencesBusinessInterface {
         return userPreferences.get(key);
     }
 
+    @Override
+    public void updateProperties() {
+        preferencesDao.updatePreferences();
+    }
+
 
     @Override
     public void setMinesCount(int minesCount){

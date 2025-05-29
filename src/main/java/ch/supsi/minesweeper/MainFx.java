@@ -46,12 +46,11 @@ public class MainFx extends Application {
     public MainFx() {
         //i18n
         userPreferencesController= PreferencesController.getInstance();
-        final int minesCount = Integer.parseInt(userPreferencesController.getPreference("mines-count").toString());
         translationsController= TranslationsController.getInstance();
         // FIXME il translationController non è utilizzato!
 
         // GAME MODEL
-        this.gameModel = GameModel.getInstance(minesCount);
+        this.gameModel = GameModel.getInstance();
 
         // VIEWS
         this.menuBarView = MenuBarViewFxml.getInstance();
@@ -76,7 +75,7 @@ public class MainFx extends Application {
         this.helpView.initialize(translationsController);
         this.aboutView.initialize(translationsController);
         this.preferencesView.initialize(userPreferencesController, translationsController);
-        GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView);
+        GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView, userPreferencesController);
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
         InfoController.getInstance().initialize(this.aboutView, this.helpView);
         PreferencesController.getInstance().initialize(this.preferencesView);
@@ -92,7 +91,7 @@ public class MainFx extends Application {
                     // consume the window event (the main window would be closed otherwise no matter what)
                     windowEvent.consume();
 
-                    gameEventHandler.quitHandler();
+                    gameEventHandler.maybeQuitHandler();
                 }
         );
 

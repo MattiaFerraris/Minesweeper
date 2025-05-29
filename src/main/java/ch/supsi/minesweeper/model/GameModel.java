@@ -23,14 +23,8 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     private int nBombs; //can change base of difficulty
     private int nFlags;
 
-    private GameModel(int nBombs) {
-        super();
-        this.nBombs = nBombs;
-        nFlags=nBombs;
-    }
-
     public GameModel() {
-        // Costruttore vuoto richiesto da Jackson
+        super();
     }
 
     public int getRowCount() {
@@ -53,10 +47,6 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
         return nFlags;
     }
 
-    public static GameModel getInstance(int minesCount) {
-        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel(minesCount));
-    }
-
     public boolean isGameWon() {
         return gameWon;
     }
@@ -66,7 +56,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     }
 
     public static GameModel getInstance() {
-        return myself;
+        return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel());
     }
 
     public static void setInstance(GameModel model) {
@@ -168,7 +158,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     }
 
     @Override
-    public void newGame() {
+    public void newGame(int nBombs) {
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
 
@@ -177,6 +167,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
+        this.nBombs = nBombs;
         nFlags = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali
@@ -196,6 +187,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
         started = true;
         gameOver = false;
+        gameWon = false;
     }
 
     private void checkWin() {
