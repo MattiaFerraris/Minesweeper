@@ -1,5 +1,7 @@
 package ch.supsi.minesweeper.l10n.application;
 
+import java.util.List;
+
 public interface TraslationsBusinessInterface {
 
     boolean isSupportedLanguageTag(String languageTag);
@@ -8,4 +10,5 @@ public interface TraslationsBusinessInterface {
 
     String translate(String key);
 
+    List<String> getSupportedLanguageTags();
 }

@@ -3,7 +3,9 @@ package ch.supsi.minesweeper.l10n.application;
 import ch.supsi.minesweeper.l10n.business.PreferencesModel;
 import ch.supsi.minesweeper.l10n.business.TranslationsModel;
 
-public class TranslationsController {
+import java.util.List;
+
+public class TranslationsController{
 
     private static TranslationsController myself;
 
@@ -23,6 +25,14 @@ public class TranslationsController {
         }
 
         return myself;
+    }
+
+    public boolean isSupportedLanguageTag(String languageTag) {
+        return false;
+    }
+
+    public List<String> getTagLanguages(){
+        return translationsModel.getSupportedLanguageTags();
     }
 
     /**

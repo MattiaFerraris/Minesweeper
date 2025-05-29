@@ -32,6 +32,7 @@ public class MainFx extends Application {
     private final AlertView alertView;
     private final AboutView aboutView;
     private final HelpView helpView;
+    private final PreferencesView preferencesView;
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
@@ -59,6 +60,8 @@ public class MainFx extends Application {
         this.alertView = AlertView.getInstance();
         this.aboutView = AboutView.getInstance();
         this.helpView = HelpView.getInstance();
+        this.preferencesView = PreferencesView.getIstance();
+
 
         // CONTROLLERS
         this.gameEventHandler = GameController.getInstance();
@@ -72,9 +75,11 @@ public class MainFx extends Application {
         this.userFeedbackView.initialize(this.gameModel);
         this.helpView.initialize(translationsController);
         this.aboutView.initialize(translationsController);
+        this.preferencesView.initialize(userPreferencesController, translationsController);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView);
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
         InfoController.getInstance().initialize(this.aboutView, this.helpView);
+        PreferencesController.getInstance().initialize(this.preferencesView);
     }
 
     @Override

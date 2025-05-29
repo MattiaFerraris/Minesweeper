@@ -3,6 +3,7 @@ package ch.supsi.minesweeper.l10n.business;
 import ch.supsi.minesweeper.l10n.application.PreferencesBusinessInterface;
 import ch.supsi.minesweeper.l10n.dataAccess.PreferencesPropertiesDataAccess;
 
+import java.util.List;
 import java.util.Properties;
 
 public class PreferencesModel implements PreferencesBusinessInterface {
@@ -12,6 +13,7 @@ public class PreferencesModel implements PreferencesBusinessInterface {
     private final PreferencesDataAccessInterface preferencesDao;
 
     private final Properties userPreferences;
+
 
     protected PreferencesModel() {
         this.preferencesDao = PreferencesPropertiesDataAccess.getInstance();
@@ -32,6 +34,11 @@ public class PreferencesModel implements PreferencesBusinessInterface {
     }
 
     @Override
+    public int getMinesCount() {
+        return Integer.parseInt(userPreferences.getProperty("mines-count"));
+    }
+
+    @Override
     public Object getPreference(String key) {
         if (key == null || key.isEmpty()) {
             return null;
@@ -42,6 +49,17 @@ public class PreferencesModel implements PreferencesBusinessInterface {
         }
 
         return userPreferences.get(key);
+    }
+
+
+    @Override
+    public void setMinesCount(int minesCount){
+        this.userPreferences.setProperty("mines-count", String.valueOf(minesCount));
+    }
+
+    @Override
+    public void setCurrentLanguage(String tagLan){
+        this.userPreferences.setProperty("language-tag", String.valueOf(tagLan));
     }
 
 }

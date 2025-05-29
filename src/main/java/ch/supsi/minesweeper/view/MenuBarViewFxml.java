@@ -2,7 +2,11 @@ package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.controller.EventHandler;
 import ch.supsi.minesweeper.controller.info.InfoController;
+import ch.supsi.minesweeper.controller.info.InfoEventHandler;
 import ch.supsi.minesweeper.controller.persistence.PersistanceEventHandler;
+import ch.supsi.minesweeper.l10n.application.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.l10n.application.PreferencesController;
+import ch.supsi.minesweeper.l10n.application.TraslationsBusinessInterface;
 import ch.supsi.minesweeper.model.AbstractModel;
 import ch.supsi.minesweeper.controller.GameEventHandler;
 import ch.supsi.minesweeper.model.GameModel;
@@ -24,8 +28,9 @@ public class MenuBarViewFxml implements ControlledFxView {
     private GameEventHandler gameEventHandler;
     private PersistanceEventHandler persistanceEventHandler;
     private GameModel gameModel;
-    private InfoController infoHandler;
+    private InfoEventHandler infoHandler;
     private TranslationsController translationsController;
+    private PreferencesController preferencesController;
 
     @FXML
     private MenuBar menuBar;
@@ -80,7 +85,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         this.persistanceEventHandler = persistanceEventHandler;
         this.gameModel = (GameModel) model;
         this.translationsController = TranslationsController.getInstance();
-        this.infoHandler = InfoController.getInstance();
+        this.preferencesController = PreferencesController.getInstance();
         this.createBehaviour();
         this.setLocalizedText();
     }
@@ -109,6 +114,7 @@ public class MenuBarViewFxml implements ControlledFxView {
         openMenuItem.setOnAction(event -> this.persistanceEventHandler.load());
         aboutMenuItem.setOnAction(event -> this.infoHandler.showAbout());
         helpMenuItem.setOnAction(event -> this.infoHandler.showHelp());
+        preferencesMenuItem.setOnAction(event -> this.preferencesController.showPreferences());
     }
 
     @Override

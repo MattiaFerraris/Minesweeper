@@ -51,5 +51,9 @@ public class TranslationsModel implements TraslationsBusinessInterface {
         return this.translations.getProperty(key);
     }
 
+    @Override
+    public List<String> getSupportedLanguageTags() {
+        return supportedLanguageTags;
+    }
 }
 

@@ -11,5 +11,4 @@ public interface ControlledFxView extends ControlledView {
     void initialize(EventHandler eventHandler, PersistanceEventHandler persistanceEventHandler, AbstractModel model);
 
     Node getNode();
-
 }
