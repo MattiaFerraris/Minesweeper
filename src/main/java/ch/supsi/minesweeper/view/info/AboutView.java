@@ -7,13 +7,17 @@ public class AboutView {
 
     private static AboutView myself;
 
-    private final TranslationsController translationsController = TranslationsController.getInstance();
+    private TranslationsController translationsController;
 
     public static AboutView getInstance() {
         if (myself == null) {
             myself = new AboutView();
         }
         return myself;
+    }
+
+    public void initialize(TranslationsController translationsController){
+        this.translationsController = translationsController;
     }
 
     public void showAbout(){

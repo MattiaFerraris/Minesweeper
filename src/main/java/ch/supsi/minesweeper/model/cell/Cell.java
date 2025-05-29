@@ -1,8 +1,6 @@
 package ch.supsi.minesweeper.model.cell;
 
-import java.io.Serializable;
-
-public final class Cell implements Serializable {
+public final class Cell {
     private CellState state;
     private CellVisibility visibility;
     private int bombsNearby;

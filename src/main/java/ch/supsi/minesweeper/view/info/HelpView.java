@@ -7,13 +7,17 @@ public class HelpView {
 
     private static HelpView myself;
 
-    private final TranslationsController translationsController = TranslationsController.getInstance();
+    private TranslationsController translationsController;
 
     public static HelpView getInstance() {
         if (myself == null) {
             myself = new HelpView();
         }
         return myself;
+    }
+
+    public void initialize(TranslationsController translationsController){
+        this.translationsController = translationsController;
     }
 
     public void showHelp() {

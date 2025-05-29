@@ -84,9 +84,8 @@ public class PersistenceController implements PersistanceEventHandler {
         if (file != null && file.exists()) {
             try {
                 GameModel loaded = repository.load(file);
-                GameModel.setInstance(loaded);
                 GameController.getInstance().setGameModel(loaded);
-                gameModel = loaded;
+                this.gameModel = loaded;
                 this.views.forEach(DataView::update);
             } catch (IOException e) {
                 e.printStackTrace();

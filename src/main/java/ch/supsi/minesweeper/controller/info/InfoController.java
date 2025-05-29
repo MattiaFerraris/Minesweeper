@@ -4,7 +4,7 @@ import ch.supsi.minesweeper.l10n.application.TranslationsController;
 import ch.supsi.minesweeper.view.info.AboutView;
 import ch.supsi.minesweeper.view.info.HelpView;
 
-public class InfoController implements InfoHandler{
+public class InfoController implements InfoEventHandler {
 
     public static InfoController myself;
 

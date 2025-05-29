@@ -2,7 +2,7 @@ package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.controller.*;
 import ch.supsi.minesweeper.controller.info.InfoController;
-import ch.supsi.minesweeper.controller.info.InfoHandler;
+import ch.supsi.minesweeper.controller.info.InfoEventHandler;
 import ch.supsi.minesweeper.controller.persistence.PersistanceEventHandler;
 import ch.supsi.minesweeper.controller.persistence.PersistenceController;
 import ch.supsi.minesweeper.l10n.application.PreferencesController;
@@ -36,7 +36,7 @@ public class MainFx extends Application {
     private final GameEventHandler gameEventHandler;
     private final PlayerEventHandler playerEventHandler;
     private final PersistanceEventHandler persistanceEventHandler;
-    private final InfoHandler infoHandler;
+    private final InfoEventHandler infoHandler;
 
     private final PreferencesController userPreferencesController;
 
@@ -70,6 +70,8 @@ public class MainFx extends Application {
         this.menuBarView.initialize(this.gameEventHandler, this.persistanceEventHandler, this.gameModel);
         this.gameBoardView.initialize(this.playerEventHandler, this.persistanceEventHandler, this.gameModel);
         this.userFeedbackView.initialize(this.gameModel);
+        this.helpView.initialize(translationsController);
+        this.aboutView.initialize(translationsController);
         GameController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView), this.alertView);
         PersistenceController.getInstance().initialize(List.of(this.menuBarView, this.gameBoardView, this.userFeedbackView));
         InfoController.getInstance().initialize(this.aboutView, this.helpView);
@@ -109,6 +111,10 @@ public class MainFx extends Application {
 
         gameEventHandler.setStage(primaryStage);
         persistanceEventHandler.setStage(primaryStage);
+    }
+
+    public static Stage getStage(){
+        return mainStage;
     }
 
 
