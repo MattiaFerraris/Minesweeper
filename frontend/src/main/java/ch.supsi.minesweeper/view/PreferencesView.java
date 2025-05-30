@@ -29,6 +29,7 @@ public class PreferencesView {
     }
 
     private final Stage stage = new Stage();
+    //TODO NON 80 MA FORMULA PER N BOMBE
     private final Slider bombSlider = new Slider(1, 80, 10);
     private final ComboBox<String> languageSelector = new ComboBox<>();
     private final Button saveButton = new Button("Salva");
