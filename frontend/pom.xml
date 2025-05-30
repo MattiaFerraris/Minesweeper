@@ -1,16 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <parent>
-        <groupId>ch.supsi</groupId>
-        <artifactId>minesweeper</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </parent>
-
+    <groupId>ch.supsi</groupId>
     <artifactId>frontend</artifactId>
+    <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
 
     <dependencies>
         <dependency>
@@ -21,12 +23,12 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>17.0.12</version> <!-- Specifica una versione per evitare problemi di risoluzione -->
+            <version>17.0.12</version>
         </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>17.0.12</version> <!-- Specifica una versione per evitare problemi di risoluzione -->
+            <version>17.0.12</version>
         </dependency>
     </dependencies>
 
@@ -45,7 +47,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>17</release> <!-- Risolve il warning sui system modules -->
+                    <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
         </plugins>
