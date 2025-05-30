@@ -6,6 +6,7 @@ import ch.supsi.minesweeper.application.PreferencesBusinessInterface;
 import ch.supsi.minesweeper.application.TraslationsBusinessInterface;
 
 
+import ch.supsi.minesweeper.business.GameModel;
 import ch.supsi.minesweeper.business.PreferencesModel;
 import ch.supsi.minesweeper.business.TranslationsModel;
 
@@ -77,9 +78,9 @@ public class MainFx extends Application {
         this.infoController = InfoController.getInstance();
 
         // Configura l'MVC
-        this.menuBarView.initialize(gameController, persistenceController, gameService.getGameModel());
-        this.gameBoardView.initialize(gameController, persistenceController, gameService.getGameModel());
-        this.userFeedbackView.initialize(gameService.getGameModel());
+        this.menuBarView.initialize(gameController, persistenceController, gameService);
+        this.gameBoardView.initialize(gameController, persistenceController, gameService);
+        this.userFeedbackView.initialize(gameService);
         this.helpView.initialize(translationsController);
         this.aboutView.initialize(translationsController);
         this.preferencesView.initialize(preferencesController, translationsController);

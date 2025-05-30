@@ -2,7 +2,6 @@ package ch.supsi.minesweeper.dataAccess;
 
 import ch.supsi.minesweeper.application.PersistenceService;
 import ch.supsi.minesweeper.business.GameModel;
-import ch.supsi.minesweeper.dataAccess.JsonGameModelRepository;
 
 import java.io.File;
 import java.io.IOException;

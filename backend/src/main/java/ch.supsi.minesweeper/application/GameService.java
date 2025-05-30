@@ -64,4 +64,8 @@ public class GameService {
     public Cell[][] getBoard() {
         return gameModel.getBoard();
     }
+
+    public void setGameModel(GameModel loaded) {
+        this.gameModel = loaded;
+    }
 }

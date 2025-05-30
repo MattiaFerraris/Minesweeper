@@ -11,6 +11,7 @@ import java.io.File;
 import java.util.List;
 
 public class PersistenceUIController implements PersistenceEventHandler {
+
     private static PersistenceUIController myself;
     private  PersistenceService persistenceService;
     private List<DataView> views;
@@ -35,8 +36,8 @@ public class PersistenceUIController implements PersistenceEventHandler {
 
 
     public void save() {
-        File file = new File("saves/autosave.json");
-        persistenceService.save(GameController.getInstance()., file);
+        File file = new File("backend/saves/autosave.json");
+        persistenceService.save((GameModel) GameController.getInstance().getGameService().getGameModel(), file);
         views.forEach(DataView::update);
     }
 
@@ -44,11 +45,11 @@ public class PersistenceUIController implements PersistenceEventHandler {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Salva come...");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
-        fileChooser.setInitialDirectory(new File("saves"));
+        fileChooser.setInitialDirectory(new File("backend/saves"));
 
         File file = fileChooser.showSaveDialog(mainStage);
         if (file != null) {
-            persistenceService.save(GameController.getInstance().getGameModel(), file);
+            persistenceService.save((GameModel) GameController.getInstance().getGameService().getGameModel(), file);
         }
     }
 
@@ -56,15 +57,20 @@ public class PersistenceUIController implements PersistenceEventHandler {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Apri partita salvata");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
-        fileChooser.setInitialDirectory(new File("saves"));
+        fileChooser.setInitialDirectory(new File("backend/saves"));
 
         File file = fileChooser.showOpenDialog(mainStage);
         if (file != null && file.exists()) {
             GameModel loaded = persistenceService.load(file);
             if (loaded != null) {
-                GameController.getInstance().setGameModel(loaded);
+                GameController.getInstance().getGameService().setGameModel(loaded);
                 views.forEach(DataView::update);
             }
         }
+    }
+
+    @Override
+    public void setStage(Stage primaryStage) {
+        this.mainStage = primaryStage;
     }
 }
