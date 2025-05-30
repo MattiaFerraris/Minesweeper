@@ -1,8 +1,7 @@
 package ch.supsi.minesweeper.controller;
 
 import ch.supsi.minesweeper.application.PersistenceService;
-import ch.supsi.minesweeper.business.GameModel;
-import ch.supsi.minesweeper.dataAccess.PersistenceController;
+import ch.supsi.minesweeper.business.game.GameModel;
 import ch.supsi.minesweeper.view.DataView;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;

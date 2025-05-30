@@ -1,7 +1,7 @@
-package ch.supsi.minesweeper.business;
+package ch.supsi.minesweeper.business.preferences;
 
-import ch.supsi.minesweeper.application.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.dataAccess.PreferencesPropertiesDataAccess;
+import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.dataAccess.preferences.PreferencesPropertiesDataAccess;
 
 import java.util.Properties;
 

@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.application;
 
-import ch.supsi.minesweeper.business.GameModel;
+import ch.supsi.minesweeper.business.game.GameModel;
 
 import java.io.File;
 

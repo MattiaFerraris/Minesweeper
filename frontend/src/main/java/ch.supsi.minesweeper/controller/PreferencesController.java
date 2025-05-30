@@ -1,7 +1,7 @@
 package ch.supsi.minesweeper.controller;
 
-import ch.supsi.minesweeper.application.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.business.PreferencesModel;
+import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.business.preferences.PreferencesModel;
 import ch.supsi.minesweeper.view.PreferencesView;
 
 public class PreferencesController {

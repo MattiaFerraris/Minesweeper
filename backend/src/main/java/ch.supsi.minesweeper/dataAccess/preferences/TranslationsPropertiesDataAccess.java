@@ -1,7 +1,7 @@
-package ch.supsi.minesweeper.dataAccess;
+package ch.supsi.minesweeper.dataAccess.preferences;
 
 
-import ch.supsi.minesweeper.business.TranslationsDataAccessInterface;
+import ch.supsi.minesweeper.business.preferences.TranslationsDataAccessInterface;
 
 import java.io.IOException;
 import java.io.InputStream;

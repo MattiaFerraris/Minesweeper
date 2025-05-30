@@ -1,8 +1,8 @@
 package ch.supsi.minesweeper.application;
 
-import ch.supsi.minesweeper.business.AbstractModel;
-import ch.supsi.minesweeper.business.Cell;
-import ch.supsi.minesweeper.business.GameModel;
+import ch.supsi.minesweeper.business.game.AbstractModel;
+import ch.supsi.minesweeper.business.cell.Cell;
+import ch.supsi.minesweeper.business.game.GameModel;
 
 public class GameService {
 
@@ -14,6 +14,10 @@ public class GameService {
         this.gameModel = GameModel.getInstance();
     }
 
+    public void bombInitializer(int nBombs){
+        this.gameModel.bombInitializer(nBombs);
+    }
+
     public static GameService getInstance() {
         if(myself == null)
             return new GameService();
@@ -21,8 +25,8 @@ public class GameService {
             return myself;
     }
 
-    public void newGame(int nBombs) {
-        gameModel.newGame(nBombs);
+    public void newGame() {
+        gameModel.newGame();
     }
 
     public void move(int row, int column) {

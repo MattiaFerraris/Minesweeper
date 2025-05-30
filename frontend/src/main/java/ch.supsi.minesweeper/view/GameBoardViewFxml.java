@@ -1,9 +1,9 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.application.GameService;
-import ch.supsi.minesweeper.business.Cell;
-import ch.supsi.minesweeper.business.CellState;
-import ch.supsi.minesweeper.business.CellVisibility;
+import ch.supsi.minesweeper.business.cell.Cell;
+import ch.supsi.minesweeper.business.cell.CellState;
+import ch.supsi.minesweeper.business.cell.CellVisibility;
 import ch.supsi.minesweeper.controller.EventHandler;
 import ch.supsi.minesweeper.controller.PersistenceEventHandler;
 import ch.supsi.minesweeper.controller.PlayerEventHandler;

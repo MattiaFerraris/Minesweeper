@@ -1,6 +1,6 @@
 package ch.supsi.minesweeper.dataAccess;
 
-import ch.supsi.minesweeper.business.GameModel;
+import ch.supsi.minesweeper.business.game.GameModel;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;

@@ -2,13 +2,12 @@ package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.application.GameService;
 import ch.supsi.minesweeper.application.PersistenceService;
-import ch.supsi.minesweeper.application.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.application.TraslationsBusinessInterface;
+import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.application.preferences.TraslationsBusinessInterface;
 
 
-import ch.supsi.minesweeper.business.GameModel;
-import ch.supsi.minesweeper.business.PreferencesModel;
-import ch.supsi.minesweeper.business.TranslationsModel;
+import ch.supsi.minesweeper.business.preferences.PreferencesModel;
+import ch.supsi.minesweeper.business.preferences.TranslationsModel;
 
 import ch.supsi.minesweeper.controller.GameController;
 import ch.supsi.minesweeper.controller.InfoController;
@@ -17,7 +16,7 @@ import ch.supsi.minesweeper.controller.PersistenceUIController;
 import ch.supsi.minesweeper.controller.PreferencesController;
 import ch.supsi.minesweeper.controller.TranslationsController;
 
-import ch.supsi.minesweeper.dataAccess.PersistenceController;
+import ch.supsi.minesweeper.application.PersistenceController;
 
 import ch.supsi.minesweeper.view.*;
 import ch.supsi.minesweeper.view.infoView.HelpView;

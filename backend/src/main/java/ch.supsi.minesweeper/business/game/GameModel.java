@@ -1,8 +1,8 @@
-package ch.supsi.minesweeper.business;
+package ch.supsi.minesweeper.business.game;
 
-import ch.supsi.minesweeper.business.Cell;
-import ch.supsi.minesweeper.business.CellState;
-import ch.supsi.minesweeper.business.CellVisibility;
+import ch.supsi.minesweeper.business.cell.Cell;
+import ch.supsi.minesweeper.business.cell.CellState;
+import ch.supsi.minesweeper.business.cell.CellVisibility;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.ArrayList;
@@ -57,6 +57,10 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
     public static GameModel getInstance() {
         return Objects.requireNonNullElseGet(myself, () -> myself = new GameModel());
+    }
+
+    public void bombInitializer(int nBombs){
+        this.nBombs = nBombs;
     }
 
     public static void setInstance(GameModel model) {
@@ -158,7 +162,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     }
 
     @Override
-    public void newGame(int nBombs) {
+    public void newGame() {
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
 
@@ -167,7 +171,6 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
-        this.nBombs = nBombs;
         nFlags = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali

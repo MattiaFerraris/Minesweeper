@@ -1,9 +1,9 @@
 package ch.supsi.minesweeper.controller;
 
-import ch.supsi.minesweeper.application.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.application.TraslationsBusinessInterface;
-import ch.supsi.minesweeper.business.PreferencesModel;
-import ch.supsi.minesweeper.business.TranslationsModel;
+import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.application.preferences.TraslationsBusinessInterface;
+import ch.supsi.minesweeper.business.preferences.PreferencesModel;
+import ch.supsi.minesweeper.business.preferences.TranslationsModel;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.business;
+package ch.supsi.minesweeper.business.game;
 
 public interface PlayerEvent {
     void move(int row, int column);

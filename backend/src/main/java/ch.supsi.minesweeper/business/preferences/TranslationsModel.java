@@ -1,7 +1,7 @@
-package ch.supsi.minesweeper.business;
+package ch.supsi.minesweeper.business.preferences;
 
-import ch.supsi.minesweeper.application.TraslationsBusinessInterface;
-import ch.supsi.minesweeper.dataAccess.TranslationsPropertiesDataAccess;
+import ch.supsi.minesweeper.application.preferences.TraslationsBusinessInterface;
+import ch.supsi.minesweeper.dataAccess.preferences.TranslationsPropertiesDataAccess;
 
 import java.util.List;
 import java.util.Locale;

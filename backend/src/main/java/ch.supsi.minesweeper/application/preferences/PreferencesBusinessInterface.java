@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.application;
+package ch.supsi.minesweeper.application.preferences;
 
 public interface PreferencesBusinessInterface {
 

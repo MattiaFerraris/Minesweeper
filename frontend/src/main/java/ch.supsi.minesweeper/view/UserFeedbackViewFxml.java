@@ -1,7 +1,6 @@
 package ch.supsi.minesweeper.view;
 
 import ch.supsi.minesweeper.application.GameService;
-import ch.supsi.minesweeper.business.GameModel;
 import ch.supsi.minesweeper.controller.TranslationsController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

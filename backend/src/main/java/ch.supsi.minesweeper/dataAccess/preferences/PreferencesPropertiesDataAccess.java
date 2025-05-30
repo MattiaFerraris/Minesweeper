@@ -1,7 +1,7 @@
-package ch.supsi.minesweeper.dataAccess;
+package ch.supsi.minesweeper.dataAccess.preferences;
 
 
-import ch.supsi.minesweeper.business.PreferencesDataAccessInterface;
+import ch.supsi.minesweeper.business.preferences.PreferencesDataAccessInterface;
 
 import java.io.*;
 import java.nio.file.Files;

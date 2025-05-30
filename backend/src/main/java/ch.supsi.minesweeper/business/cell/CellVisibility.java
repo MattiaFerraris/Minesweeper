@@ -1,4 +1,4 @@
-package ch.supsi.minesweeper.business;
+package ch.supsi.minesweeper.business.cell;
 
 public enum CellVisibility{
     HIDDEN,
