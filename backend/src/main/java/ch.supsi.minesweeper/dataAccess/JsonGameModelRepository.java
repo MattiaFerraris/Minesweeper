@@ -1,12 +1,13 @@
 package ch.supsi.minesweeper.dataAccess;
 
+import ch.supsi.minesweeper.business.GameModelRepositoryAccess;
 import ch.supsi.minesweeper.business.game.GameModel;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.io.IOException;
 
-public class JsonGameModelRepository implements GameModelRepository {
+public class JsonGameModelRepository implements GameModelRepositoryAccess {
     private final ObjectMapper mapper = new ObjectMapper();
 
     @Override

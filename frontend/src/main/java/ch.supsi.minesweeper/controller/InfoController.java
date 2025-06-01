@@ -8,8 +8,6 @@ public class InfoController implements InfoEventHandler {
 
     public static InfoController myself;
 
-    private TranslationsController translationsController;
-
     private AboutView aboutView;
     private HelpView helpView;
 
@@ -22,10 +20,9 @@ public class InfoController implements InfoEventHandler {
 
     public InfoController() {}
 
-    public void initialize(AboutView aboutView, HelpView helpView, TranslationsController translationsController){
+    public void initialize(AboutView aboutView, HelpView helpView){
         this.aboutView = aboutView;
         this.helpView = helpView;
-        this.translationsController = translationsController;
     }
 
     @Override

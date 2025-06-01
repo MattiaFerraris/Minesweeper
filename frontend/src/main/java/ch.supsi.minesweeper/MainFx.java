@@ -3,6 +3,10 @@ package ch.supsi.minesweeper;
 import ch.supsi.minesweeper.application.GameService;
 import ch.supsi.minesweeper.application.PersistenceService;
 
+import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
+import ch.supsi.minesweeper.application.preferences.TraslationsBusinessInterface;
+import ch.supsi.minesweeper.business.preferences.PreferencesModel;
+import ch.supsi.minesweeper.business.preferences.TranslationsModel;
 import ch.supsi.minesweeper.controller.GameController;
 import ch.supsi.minesweeper.controller.InfoController;
 import ch.supsi.minesweeper.controller.PersistenceEventHandler;
@@ -37,6 +41,8 @@ public class MainFx extends Application {
     private final AboutView aboutView;
     private final HelpView helpView;
     private final PreferencesView preferencesView;
+    private final PreferencesBusinessInterface preferencesBusinessInterface;
+    private final TraslationsBusinessInterface traslationsBusinessInterface;
     private final GameController gameController;
     private final PersistenceEventHandler persistenceController;
     private final InfoController infoController;
@@ -49,6 +55,9 @@ public class MainFx extends Application {
 
         // Inizializza i servizi del backend
         this.gameService = GameService.getInstance();
+        this.preferencesBusinessInterface = PreferencesModel.getInstance();
+        this.traslationsBusinessInterface = TranslationsModel.getInstance();
+
 
         // Inizializza i controller del frontend
         this.preferencesController = PreferencesController.getInstance();
@@ -69,16 +78,19 @@ public class MainFx extends Application {
         this.infoController = InfoController.getInstance();
 
         // Configura l'MVC
+        translationsController.initialize(preferencesBusinessInterface, traslationsBusinessInterface);
+        preferencesController.initialize(preferencesView, preferencesBusinessInterface);
+        infoController.initialize(aboutView, helpView);
+        persistenceController.initialize(List.of((DataView) menuBarView, (DataView) gameBoardView, (DataView) userFeedbackView), mainStage, persistenceService);
+        gameController.initialize(List.of(menuBarView, gameBoardView, userFeedbackView), alertView, preferencesController);
+
+        this.alertView.initialize(translationsController);
         this.menuBarView.initialize(gameController, persistenceController, gameService, translationsController);
         this.gameBoardView.initialize(gameController, persistenceController, gameService, translationsController);
         this.userFeedbackView.initialize(gameService);
         this.helpView.initialize(translationsController);
         this.aboutView.initialize(translationsController);
         this.preferencesView.initialize(preferencesController, translationsController, gameService);
-        gameController.initialize(List.of(menuBarView, gameBoardView, userFeedbackView), alertView, preferencesController);
-        persistenceController.initialize(List.of((DataView) menuBarView, (DataView) gameBoardView, (DataView) userFeedbackView), mainStage, persistenceService);
-        infoController.initialize(aboutView, helpView, translationsController);
-        preferencesController.initialize(preferencesView);
     }
 
     @Override
@@ -115,10 +127,6 @@ public class MainFx extends Application {
 
         gameController.setStage(primaryStage);
         persistenceController.setStage(primaryStage);
-    }
-
-    public static Stage getStage() {
-        return mainStage;
     }
 
     public static void main(String[] args) {

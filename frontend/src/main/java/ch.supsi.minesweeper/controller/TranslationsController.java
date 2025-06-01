@@ -11,14 +11,16 @@ public class TranslationsController{
 
     private static TranslationsController myself;
 
-    private final TraslationsBusinessInterface translationsModel;
+    private TraslationsBusinessInterface translationsModel;
 
-    private final PreferencesBusinessInterface preferencesModel;
+    private PreferencesBusinessInterface preferencesModel;
 
-    protected TranslationsController() {
-        this.preferencesModel = PreferencesModel.getInstance();
-        this.translationsModel = TranslationsModel.getInstance();
-        this.translationsModel.changeLanguage(preferencesModel.getPreference("language-tag").toString());
+    protected TranslationsController() {}
+
+    public void initialize(PreferencesBusinessInterface preferencesModel, TraslationsBusinessInterface translationsModel){
+        this.preferencesModel = preferencesModel;
+        this.translationsModel = translationsModel;
+        this.translationsModel.changeLanguage(this.preferencesModel.getPreference("language-tag").toString());
     }
 
     public static TranslationsController getInstance() {

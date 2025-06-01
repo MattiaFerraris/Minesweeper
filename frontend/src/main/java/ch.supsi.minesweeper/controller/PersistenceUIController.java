@@ -63,6 +63,7 @@ public class PersistenceUIController implements PersistenceEventHandler {
             GameModel loaded = persistenceService.load(file);
             if (loaded != null) {
                 GameController.getInstance().getGameService().setGameModel(loaded);
+                GameController.getInstance().bombInitializer();
                 views.forEach(DataView::update);
             }
         }

@@ -23,6 +23,8 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
 
     private PreferencesController preferencesController;
 
+    private int nBombs;
+
     private GameController () {
         this.gameService = GameService.getInstance();
     }
@@ -42,7 +44,12 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
         this.views = views;
         this.alertView = alertView;
         this.preferencesController = preferencesController;
-        this.gameService.bombInitializer(this.preferencesController.getCurrentMines());
+        nBombs = this.preferencesController.getCurrentMines();
+        bombInitializer();
+    }
+
+    public void bombInitializer(){
+        this.gameService.bombInitializer(nBombs);
     }
 
     @Override
@@ -53,7 +60,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
     @Override
     public void newGameHandler() {
         // do whatever you must do to start a new game
-        this.gameService.newGame();
+        this.gameService.newGame(nBombs);
         // then update your views
         this.views.forEach(DataView::update);
     }

@@ -8,12 +8,11 @@ public class PreferencesController {
 
     private static PreferencesController myself;
 
-    private final PreferencesBusinessInterface preferencesModel;
+    private PreferencesBusinessInterface preferencesModel;
 
     private PreferencesView preferencesView;
 
     protected PreferencesController() {
-        this.preferencesModel = PreferencesModel.getInstance();
     }
 
     public static PreferencesController getInstance() {
@@ -24,8 +23,9 @@ public class PreferencesController {
         return myself;
     }
 
-    public void initialize(PreferencesView preferencesView){
+    public void initialize(PreferencesView preferencesView, PreferencesBusinessInterface preferencesModel){
         this.preferencesView = preferencesView;
+        this.preferencesModel = preferencesModel;
     }
 
     public String getCurrentLanguage() {

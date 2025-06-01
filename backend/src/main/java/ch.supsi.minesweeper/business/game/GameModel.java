@@ -163,7 +163,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     }
 
     @Override
-    public void newGame() {
+    public void newGame(int nBombs) {
         // Crea la griglia
         board = createBoard(rowCount, columnCount);
 
@@ -172,6 +172,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
         // Contatore per il numero di bombe piazzate
         int bombCount = 0;
+        this.nBombs = nBombs;
         nFlags = nBombs;
 
         // Piazza esattamente 10 bombe in posizioni casuali

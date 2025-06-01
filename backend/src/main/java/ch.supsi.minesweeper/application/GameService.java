@@ -25,8 +25,8 @@ public class GameService {
             return myself;
     }
 
-    public void newGame() {
-        gameModel.newGame();
+    public void newGame(int nBombs) {
+        gameModel.newGame(nBombs);
     }
 
     public void move(int row, int column) {

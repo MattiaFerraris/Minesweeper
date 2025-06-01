@@ -9,13 +9,17 @@ public class AlertView {
 
     private static AlertView myself;
 
-    private final TranslationsController translationsController = TranslationsController.getInstance();
+    private TranslationsController translationsController;
 
     public static AlertView getInstance() {
         if (myself == null) {
             myself = new AlertView();
         }
         return myself;
+    }
+
+    public void initialize(TranslationsController translationsController){
+        this.translationsController = translationsController;
     }
 
     public ButtonType showQuitConfirmation() {
