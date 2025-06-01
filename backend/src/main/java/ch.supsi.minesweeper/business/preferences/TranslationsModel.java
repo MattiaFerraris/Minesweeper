@@ -31,15 +31,6 @@ public class TranslationsModel implements TraslationsBusinessInterface {
     }
 
     @Override
-    public boolean isSupportedLanguageTag(String languageTag) {
-        if (!this.supportedLanguageTags.contains(languageTag)) {
-            return false;
-        }
-
-        return true;
-    }
-
-    @Override
     public boolean changeLanguage(String languageTag) {
         this.translations = translationsDao.getTranslations(Locale.forLanguageTag(languageTag));
         return this.translations != null;

@@ -28,7 +28,7 @@ public class GameBoardViewFxml implements ControlledFxView {
     private static GameBoardViewFxml myself;
     private PlayerEventHandler playerEventHandler;
     private GameService gameService;
-    private TranslationsController translationsController; // Aggiunto TranslationsController
+    private TranslationsController translationsController;
 
     private int rows;
     private int cols;
@@ -81,10 +81,10 @@ public class GameBoardViewFxml implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, PersistenceEventHandler persistanceEventHandler, GameService gameService) {
+    public void initialize(EventHandler eventHandler, PersistenceEventHandler persistanceEventHandler, GameService gameService, TranslationsController translationsController) {
         this.playerEventHandler = (PlayerEventHandler) eventHandler;
         this.gameService = gameService;
-        this.translationsController = TranslationsController.getInstance(); // Inizializza il TranslationsController
+        this.translationsController = translationsController;
         this.rows = gameService.getRowCount();
         this.cols = gameService.getColCount();
         this.cells = new Button[rows][cols];

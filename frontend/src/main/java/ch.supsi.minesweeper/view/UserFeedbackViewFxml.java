@@ -62,12 +62,6 @@ public class UserFeedbackViewFxml implements UncontrolledFxView {
     public void update() {
         gameService = GameService.getInstance();
 
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
-        Date date = new Date(System.currentTimeMillis());
-
-        //FIXME non credo serva sepre stampare updated ecc....
-        this.userFeedbackBar.setText(" updated..." + dateFormat.format(date));
-
         //Info
         updateStatistics();
     }

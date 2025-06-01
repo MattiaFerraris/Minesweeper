@@ -29,10 +29,6 @@ public class TranslationsController{
         return myself;
     }
 
-    public boolean isSupportedLanguageTag(String languageTag) {
-        return false;
-    }
-
     public List<String> getTagLanguages(){
         return translationsModel.getSupportedLanguageTags();
     }

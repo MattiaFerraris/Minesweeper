@@ -72,11 +72,11 @@ public class MenuBarViewFxml implements ControlledFxView {
     }
 
     @Override
-    public void initialize(EventHandler eventHandler, PersistenceEventHandler persistanceEventHandler, GameService gameService) {
+    public void initialize(EventHandler eventHandler, PersistenceEventHandler persistanceEventHandler, GameService gameService, TranslationsController translationsController) {
         this.gameEventHandler = (GameEventHandler) eventHandler;
         this.persistenceEventHandler = persistanceEventHandler;
         this.gameService = gameService;
-        this.translationsController = TranslationsController.getInstance();
+        this.translationsController = translationsController;
         this.preferencesController = PreferencesController.getInstance();
         this.infoHandler = InfoController.getInstance();
         this.createBehaviour();

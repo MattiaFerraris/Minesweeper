@@ -8,6 +8,8 @@ public class InfoController implements InfoEventHandler {
 
     public static InfoController myself;
 
+    private TranslationsController translationsController;
+
     private AboutView aboutView;
     private HelpView helpView;
 
@@ -18,15 +20,12 @@ public class InfoController implements InfoEventHandler {
         return myself;
     }
 
-    public void initialize(AboutView aboutView, HelpView helpView){
+    public InfoController() {}
+
+    public void initialize(AboutView aboutView, HelpView helpView, TranslationsController translationsController){
         this.aboutView = aboutView;
         this.helpView = helpView;
-    }
-
-    private final TranslationsController translationsController;
-
-    public InfoController() {
-        this.translationsController = TranslationsController.getInstance();
+        this.translationsController = translationsController;
     }
 
     @Override

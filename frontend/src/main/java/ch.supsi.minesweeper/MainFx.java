@@ -2,12 +2,6 @@ package ch.supsi.minesweeper;
 
 import ch.supsi.minesweeper.application.GameService;
 import ch.supsi.minesweeper.application.PersistenceService;
-import ch.supsi.minesweeper.application.preferences.PreferencesBusinessInterface;
-import ch.supsi.minesweeper.application.preferences.TraslationsBusinessInterface;
-
-
-import ch.supsi.minesweeper.business.preferences.PreferencesModel;
-import ch.supsi.minesweeper.business.preferences.TranslationsModel;
 
 import ch.supsi.minesweeper.controller.GameController;
 import ch.supsi.minesweeper.controller.InfoController;
@@ -54,9 +48,7 @@ public class MainFx extends Application {
         PersistenceService persistenceService = PersistenceController.getInstance();
 
         // Inizializza i servizi del backend
-        this.gameService = new GameService();
-        PreferencesBusinessInterface preferencesModel = PreferencesModel.getInstance();
-        TraslationsBusinessInterface translationsModel = TranslationsModel.getInstance();
+        this.gameService = GameService.getInstance();
 
         // Inizializza i controller del frontend
         this.preferencesController = PreferencesController.getInstance();
@@ -77,15 +69,15 @@ public class MainFx extends Application {
         this.infoController = InfoController.getInstance();
 
         // Configura l'MVC
-        this.menuBarView.initialize(gameController, persistenceController, gameService);
-        this.gameBoardView.initialize(gameController, persistenceController, gameService);
+        this.menuBarView.initialize(gameController, persistenceController, gameService, translationsController);
+        this.gameBoardView.initialize(gameController, persistenceController, gameService, translationsController);
         this.userFeedbackView.initialize(gameService);
         this.helpView.initialize(translationsController);
         this.aboutView.initialize(translationsController);
-        this.preferencesView.initialize(preferencesController, translationsController);
+        this.preferencesView.initialize(preferencesController, translationsController, gameService);
         gameController.initialize(List.of(menuBarView, gameBoardView, userFeedbackView), alertView, preferencesController);
         persistenceController.initialize(List.of((DataView) menuBarView, (DataView) gameBoardView, (DataView) userFeedbackView), mainStage, persistenceService);
-        infoController.initialize(aboutView, helpView);
+        infoController.initialize(aboutView, helpView, translationsController);
         preferencesController.initialize(preferencesView);
     }
 

@@ -1,5 +1,6 @@
 package ch.supsi.minesweeper.view;
 
+import ch.supsi.minesweeper.application.GameService;
 import ch.supsi.minesweeper.controller.PreferencesController;
 import ch.supsi.minesweeper.controller.TranslationsController;
 import ch.supsi.minesweeper.view.infoView.AboutView;
@@ -15,6 +16,9 @@ public class PreferencesView {
     public static PreferencesView myself;
     private PreferencesController preferencesController;
     private TranslationsController translationsController;
+    private GameService gameService;
+    int maxBombs;
+
 
     public static PreferencesView getIstance(){
         if (myself == null) {
@@ -23,19 +27,25 @@ public class PreferencesView {
         return myself;
     }
 
-    public void initialize(PreferencesController preferencesController, TranslationsController translationsController) {
+    public void initialize(PreferencesController preferencesController, TranslationsController translationsController, GameService gameService) {
         this.preferencesController = preferencesController;
         this.translationsController = translationsController;
+        this.gameService = gameService;
+
+        maxBombs = this.gameService.getRowCount() * this.gameService.getColCount() - 1;
+        bombSlider = new Slider(1, maxBombs, preferencesController.getCurrentMines());
+        saveButton = new Button(translationsController.translate("preferences.button"));
+
+        preferencesView();
     }
 
     private final Stage stage = new Stage();
-    //TODO NON 80 MA FORMULA PER N BOMBE
-    private final Slider bombSlider = new Slider(1, 80, 10);
+    private Slider bombSlider;
     private final ComboBox<String> languageSelector = new ComboBox<>();
-    private final Button saveButton = new Button("Salva");
+    private Button saveButton;
 
     public void preferencesView() {
-        stage.setTitle("Preferenze");
+        stage.setTitle(translationsController.translate("preferences.title"));
         stage.initModality(Modality.APPLICATION_MODAL);
 
         GridPane root = new GridPane();
@@ -44,7 +54,7 @@ public class PreferencesView {
         root.setHgap(10);
 
         // Label e slider bombe
-        Label bombLabel = new Label("Numero bombe:");
+        Label bombLabel = new Label(translationsController.translate("preferences.slider"));
         bombSlider.adjustValue(preferencesController.getCurrentMines());
         bombSlider.setShowTickLabels(true);
         bombSlider.setShowTickMarks(true);
@@ -54,7 +64,7 @@ public class PreferencesView {
         bombSlider.setSnapToTicks(true);
 
         // Label e comboBox lingua
-        Label languageLabel = new Label("Lingua:");
+        Label languageLabel = new Label(translationsController.translate("preferences.box"));
         languageSelector.getItems().addAll(translationsController.getTagLanguages());
         languageSelector.setValue(preferencesController.getCurrentLanguage()); // valore predefinito
 
@@ -69,7 +79,6 @@ public class PreferencesView {
         saveButton.setOnAction(e -> {
             int bombe = (int) bombSlider.getValue();
             String lingua = languageSelector.getValue();
-            System.out.println("Salvato: Bombe = " + bombe + ", Lingua = " + lingua);
 
             preferencesController.setCurrentLanguage(lingua);
             preferencesController.setCurrentMines(bombe);
@@ -81,8 +90,7 @@ public class PreferencesView {
         stage.setScene(new Scene(root, 350, 200));
     }
 
-    public void show() {
-        preferencesView();
+    public void show(){
         stage.showAndWait();
     }
 }

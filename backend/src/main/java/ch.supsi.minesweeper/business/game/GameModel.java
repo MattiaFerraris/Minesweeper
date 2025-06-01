@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 
+// more robust
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
@@ -20,7 +21,7 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
     private boolean started;
     private boolean gameOver;
     private boolean gameWon;
-    private int nBombs; //can change base of difficulty
+    private int nBombs; //can change
     private int nFlags;
 
     public GameModel() {
@@ -53,6 +54,14 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
 
     public void setGameWon(boolean gameWon) {
         this.gameWon = gameWon;
+    }
+
+    public void setStarted(boolean started) {
+        this.started = started;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
     }
 
     public static GameModel getInstance() {
@@ -91,16 +100,8 @@ public class GameModel extends AbstractModel implements PlayerEvent, GameEvent{
         return board;
     }
 
-    private boolean isOnBoard(int row, int col){
-        try {
-            // Operazione che non fa nulla
-            board[row][col] = board[row][col];
-        } catch (Exception e) {
-            System.err.println("La cella a cui stai accedendo non esiste!");
-            return false;
-        }
-
-        return true;
+    private boolean isOnBoard(int row, int col) {
+        return row >= 0 && row < rowCount && col >= 0 && col < columnCount;
     }
 
     private List<Cell> getNeighbours(int row, int col) {

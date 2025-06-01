@@ -34,10 +34,6 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
         return myself;
     }
 
-    public void setGameService(GameService gameModel) {
-        this.gameService = gameModel;
-    }
-
     public GameService getGameService() {
         return gameService;
     }
@@ -46,7 +42,7 @@ public class GameController implements GameEventHandler, PlayerEventHandler{
         this.views = views;
         this.alertView = alertView;
         this.preferencesController = preferencesController;
-        this.gameService.bombInitializer(preferencesController.getCurrentMines());
+        this.gameService.bombInitializer(this.preferencesController.getCurrentMines());
     }
 
     @Override
