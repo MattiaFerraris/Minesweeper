@@ -81,7 +81,7 @@ public class MainFx extends Application {
         translationsController.initialize(preferencesBusinessInterface, traslationsBusinessInterface);
         preferencesController.initialize(preferencesView, preferencesBusinessInterface);
         infoController.initialize(aboutView, helpView);
-        persistenceController.initialize(List.of((DataView) menuBarView, (DataView) gameBoardView, (DataView) userFeedbackView), mainStage, persistenceService);
+        persistenceController.initialize(List.of((DataView) menuBarView, (DataView) gameBoardView, (DataView) userFeedbackView), persistenceService);
         gameController.initialize(List.of(menuBarView, gameBoardView, userFeedbackView), alertView, preferencesController);
 
         this.alertView.initialize(translationsController);

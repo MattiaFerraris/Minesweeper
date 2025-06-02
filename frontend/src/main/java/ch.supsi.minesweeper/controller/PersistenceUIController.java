@@ -27,15 +27,19 @@ public class PersistenceUIController implements PersistenceEventHandler {
     }
 
     @Override
-    public void initialize(List<DataView> views, Stage mainStage, PersistenceService persistenceService) {
+    public void initialize(List<DataView> views, PersistenceService persistenceService) {
         this.views = views;
-        this.mainStage = mainStage;
         this.persistenceService = persistenceService;
     }
 
 
     public void save() {
-        File file = new File("backend/saves/autosave.json");
+        File dir = new File("backend/saves");
+        if (!dir.exists()) {
+            dir.mkdirs(); // crea cartella se non esiste
+        }
+
+        File file = new File(dir, "autosave.json");
         persistenceService.save((GameModel) GameController.getInstance().getGameService().getGameModel(), file);
         views.forEach(DataView::update);
     }
@@ -44,7 +48,13 @@ public class PersistenceUIController implements PersistenceEventHandler {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Salva come...");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
-        fileChooser.setInitialDirectory(new File("backend/saves"));
+
+        File defaultDir = new File("backend/saves");
+        if (defaultDir.exists() && defaultDir.isDirectory()) {
+            fileChooser.setInitialDirectory(defaultDir);
+        } else {
+            fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+        }
 
         File file = fileChooser.showSaveDialog(mainStage);
         if (file != null) {
@@ -56,7 +66,13 @@ public class PersistenceUIController implements PersistenceEventHandler {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Apri partita salvata");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
-        fileChooser.setInitialDirectory(new File("backend/saves"));
+
+        File defaultDir = new File("backend/saves");
+        if (defaultDir.exists() && defaultDir.isDirectory()) {
+            fileChooser.setInitialDirectory(defaultDir);
+        } else {
+            fileChooser.setInitialDirectory(new File(System.getProperty("user.home")));
+        }
 
         File file = fileChooser.showOpenDialog(mainStage);
         if (file != null && file.exists()) {

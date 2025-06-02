@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 import java.util.List;
 
 public interface PersistenceEventHandler extends EventHandler {
-    void initialize(List<DataView> views, Stage mainStage, PersistenceService persistenceService);
+    void initialize(List<DataView> views, PersistenceService persistenceService);
     void save();
     void saveAs();
     void load();
